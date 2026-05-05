@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guías de Estudio - CertiWebs</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Glass (Mismo que Dashboard) */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-right: 1px solid var(--glass-border);
+            padding: 2rem 0;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+            transition: all 0.3s;
+        }
+        
+        .sidebar-logo {
+            padding: 0 2rem;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .sidebar-logo span {
+            background: linear-gradient(to right, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .sidebar-nav {
+            list-style: none;
+            flex-grow: 1;
+            padding: 0 1rem;
+        }
+        
+        .sidebar-nav a {
+            color: var(--text-muted);
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-radius: 12px;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .sidebar-nav a:hover, .sidebar-nav a.active {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary);
+        }
+        
+        .sidebar-nav a.active {
+            background: linear-gradient(to right, rgba(59, 130, 246, 0.2), transparent);
+            border-left: 3px solid var(--primary);
+        }
+        
+        .sidebar-nav a i { font-size: 1.2rem; width: 24px; text-align: center; }
+
+        .sidebar-footer {
+            padding: 2rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        /* Main Content Area */
+        .main-container {
+            margin-left: var(--sidebar-width);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            padding: 3rem 2.5rem;
+        }
+
+        .glow-bg {
+            position: absolute;
+            top: 0; left: 50%;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, transparent 70%);
+            transform: translateX(-50%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .page-header {
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .guides-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .guide-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .guide-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .guide-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+        }
+
+        .card-html-css::before { background: linear-gradient(90deg, #e34f26, #1572b6); }
+        .card-js::before { background: #f7df1e; }
+        .card-redes::before { background: #3b82f6; }
+        .card-so::before { background: #10b981; }
+
+        .guide-icon {
+            width: 60px; height: 60px;
+            border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-html-css .guide-icon { background: rgba(227, 79, 38, 0.1); color: #e34f26; }
+        .card-js .guide-icon { background: rgba(247, 223, 30, 0.1); color: #f7df1e; }
+        .card-redes .guide-icon { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+        .card-so .guide-icon { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+
+        .guide-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .guide-card p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            flex-grow: 1;
+            line-height: 1.6;
+        }
+
+        .btn-study {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 1rem;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            color: white;
+            border: none;
+        }
+
+        .card-html-css .btn-study { background: linear-gradient(135deg, #e34f26 0%, #1572b6 100%); }
+        .card-js .btn-study { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+        .card-redes .btn-study { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); }
+        .card-so .btn-study { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+
+        .btn-study:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 900px) {
+            .dashboard-layout { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: static; padding: 1rem; border-right: none; border-bottom: 1px solid var(--glass-border); }
+            .sidebar-nav { display: flex; overflow-x: auto; padding: 0; }
+            .sidebar-nav a { flex-shrink: 0; margin-bottom: 0; margin-right: 0.5rem; }
+            .main-container { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <a href="dashboard.html" class="sidebar-logo">
+                <i class="fas fa-graduation-cap" style="color: var(--primary);"></i> 
+                <span>CertiWebs</span>
+            </a>
+            <ul class="sidebar-nav">
+                <li><a href="dashboard.html"><i class="fas fa-th-large"></i> Mi Panel</a></li>
+                <li><a href="studies.html" class="active"><i class="fas fa-book"></i> Guías de Estudio</a></li>
+                <li><a href="exams.html"><i class="fas fa-laptop-code"></i> Rendir Examen</a></li>
+                <li><a href="flashcards.html"><i class="fas fa-clone"></i> Flashcards</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <p style="color: var(--text-muted); font-size: 0.8rem; text-align: center;">&copy; 2026 CertiWebs UNL</p>
+            </div>
+        </aside>
+
+        <main class="main-container">
+            <div class="glow-bg"></div>
+            
+            <div class="page-header">
+                <h1>Catálogo de Guías de Estudio</h1>
+                <p>Material oficial para prepararte antes de rendir tus exámenes de certificación.</p>
+            </div>
+
+            <div class="guides-grid">
+                <!-- HTML & CSS -->
+                <div class="guide-card card-html-css">
+                    <div class="guide-icon"><i class="fab fa-html5"></i></div>
+                    <h3>HTML5 & CSS3</h3>
+                    <p>Aprende la estructura semántica y el diseño de la web moderna. Ideal para comenzar en el mundo del desarrollo web.</p>
+                    <a href="study-html-css.html" class="btn-study"><i class="fas fa-book-reader"></i> Comenzar a Estudiar</a>
+                </div>
+
+                <!-- JavaScript -->
+                <div class="guide-card card-js">
+                    <div class="guide-icon"><i class="fab fa-js"></i></div>
+                    <h3>JavaScript</h3>
+                    <p>Domina el lenguaje que da vida y dinamismo a internet. Aprende desde variables hasta manipulación avanzada del DOM.</p>
+                    <a href="study-javascript.html" class="btn-study"><i class="fas fa-book-reader"></i> Comenzar a Estudiar</a>
+                </div>
+
+                <!-- Redes -->
+                <div class="guide-card card-redes">
+                    <div class="guide-icon"><i class="fas fa-network-wired"></i></div>
+                    <h3>Redes Informáticas</h3>
+                    <p>Conoce los fundamentos de conectividad, direcciones IP, protocolos y cómo viajan los datos a través del mundo.</p>
+                    <a href="study-networks.html" class="btn-study"><i class="fas fa-book-reader"></i> Comenzar a Estudiar</a>
+                </div>
+
+                <!-- Sistemas Operativos -->
+                <div class="guide-card card-so">
+                    <div class="guide-icon"><i class="fab fa-linux"></i></div>
+                    <h3>Sistemas Operativos</h3>
+                    <p>Comprende la capa fundamental de software: comandos de Linux, gestión de procesos, hilos y el Kernel.</p>
+                    <a href="study-os.html" class="btn-study"><i class="fas fa-book-reader"></i> Comenzar a Estudiar</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const userId = sessionStorage.getItem('userId');
+            if (!userId) {
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+</html>

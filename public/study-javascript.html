@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Estudio Avanzada: JavaScript - CertiWebs</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        body { background-color: var(--bg-base); color: var(--text-main); overflow-x: hidden; display: flex; flex-direction: column; min-height: 100vh; }
+        .top-nav { padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--glass-border); position: sticky; top: 0; z-index: 100; }
+        .top-nav .logo { font-size: 1.8rem; font-weight: 800; color: white; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        .progress-sticky { position: sticky; top: 80px; z-index: 99; background: var(--bg-surface); height: 4px; width: 100%; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #f7df1e, #d97706); width: 0%; transition: width 0.3s; }
+        .study-container { max-width: 1200px; margin: 4rem auto; padding: 0 2rem; display: grid; grid-template-columns: 280px 1fr; gap: 3rem; align-items: start; }
+        .study-header { grid-column: 1 / -1; margin-bottom: 2rem; text-align: center; }
+        .study-header h1 { font-size: 3rem; font-weight: 800; color: white; margin-bottom: 1rem; }
+        .study-header h1 span { color: #f7df1e; text-shadow: 0 0 10px rgba(247, 223, 30, 0.3); }
+        .study-header p { color: var(--text-muted); font-size: 1.2rem; max-width: 800px; margin: 0 auto; }
+        .study-sidebar { background: var(--bg-surface); border: 1px solid var(--glass-border); border-radius: 20px; padding: 2rem; position: sticky; top: 120px; max-height: calc(100vh - 150px); overflow-y: auto; }
+        .study-sidebar h3 { color: white; margin-bottom: 1.5rem; font-size: 1.2rem; }
+        .sidebar-nav { list-style: none; padding: 0; margin: 0; }
+        .sidebar-nav a { display: flex; align-items: center; gap: 10px; padding: 0.8rem 1rem; color: var(--text-muted); text-decoration: none; border-radius: 12px; margin-bottom: 0.5rem; transition: all 0.2s; font-weight: 500; }
+        .sidebar-nav a:hover, .sidebar-nav a.active { background: rgba(247, 223, 30, 0.1); color: #f7df1e; }
+        .study-section { background: var(--bg-surface); border: 1px solid var(--glass-border); border-radius: 24px; padding: 3rem; margin-bottom: 3rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .study-section h2 { color: white; font-size: 1.8rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 15px; border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem; }
+        .study-section p { color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.7; font-size: 1.05rem; }
+        .topic-item { display: flex; align-items: flex-start; gap: 15px; padding: 1.2rem; border-radius: 12px; background: rgba(255,255,255,0.03); margin-bottom: 0.8rem; cursor: pointer; border: 1px solid var(--glass-border); transition: all 0.2s; }
+        .topic-item:hover { background: rgba(255,255,255,0.08); }
+        .topic-item.completed { background: rgba(247, 223, 30, 0.1); border-color: rgba(247, 223, 30, 0.3); }
+        .topic-item input[type="checkbox"] { margin-top: 5px; width: 18px; height: 18px; cursor: pointer; }
+        .topic-item span { flex: 1; line-height: 1.5; color: #e2e8f0; }
+        .topic-item strong { color: white; }
+        .code-container { margin: 2rem 0; border-radius: 12px; overflow: hidden; background: #1e1e1e; border: 1px solid var(--glass-border); }
+        .code-header { background: #2d2d2d; padding: 0.8rem 1.5rem; display: flex; justify-content: space-between; align-items: center; color: #ccc; font-size: 0.9rem; }
+        .btn-copy { background: transparent; border: 1px solid #555; color: #ccc; padding: 4px 10px; border-radius: 6px; cursor: pointer; transition: all 0.2s; }
+        .btn-copy:hover { background: #444; color: white; }
+        .code-example { margin: 0; padding: 1.5rem; color: #d4d4d4; font-family: 'Consolas', monospace; font-size: 0.95rem; line-height: 1.6; overflow-x: auto; }
+        .info-box { background: rgba(247, 223, 30, 0.1); border-left: 4px solid #f7df1e; padding: 1.5rem; border-radius: 0 12px 12px 0; margin: 2rem 0; }
+        .info-box h4 { color: #f7df1e; margin-bottom: 0.5rem; font-size: 1.1rem; }
+        .info-box p { margin: 0; color: #e2e8f0; font-size: 0.95rem; }
+        
+        /* Custom Scrollbar */
+        .study-sidebar::-webkit-scrollbar { width: 6px; }
+        .study-sidebar::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 10px; }
+        .study-sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+        
+        @media (max-width: 900px) { .study-container { grid-template-columns: 1fr; } .study-sidebar { position: static; max-height: none; } }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <a href="studies.html" class="logo">
+            <i class="fas fa-graduation-cap" style="color: var(--primary);"></i> CertiWebs
+        </a>
+        <a href="studies.html" class="btn-outline-premium"><i class="fas fa-book"></i> Volver a Guías</a>
+    </nav>
+
+    <div class="progress-sticky"><div class="progress-fill" id="reading-progress"></div></div>
+
+    <div class="study-container">
+        <div class="study-header">
+            <h1>JavaScript: <span>La Guía Definitiva</span></h1>
+            <p>El lenguaje que da vida a internet. Aprende sintaxis, variables, arreglos y los secretos del desarrollo Front-End interactivo.</p>
+        </div>
+
+        <aside class="study-sidebar">
+            <h3>Índice del Curso</h3>
+            <ul class="sidebar-nav">
+                <li><a href="#intro" class="active"><i class="fas fa-bolt"></i> 1. Naturaleza y Sintaxis</a></li>
+                <li><a href="#variables"><i class="fas fa-cube"></i> 2. Variables y Tipos</a></li>
+                <li><a href="#operadores"><i class="fas fa-equals"></i> 3. Operadores</a></li>
+                <li><a href="#arrays"><i class="fas fa-layer-group"></i> 4. Arrays (Arreglos)</a></li>
+                <li><a href="#interaccion"><i class="fas fa-comment-dots"></i> 5. Interacción Básica</a></li>
+                <li><a href="#resources"><i class="fas fa-video"></i> 6. Recursos Audiovisuales</a></li>
+            </ul>
+            <a href="exam.html?exam=js" class="btn-premium" style="width: 100%; margin-top: 2rem; background: linear-gradient(135deg, #d97706 0%, #b45309 100%);">Rendir Examen JS</a>
+        </aside>
+
+        <div class="study-main-content">
+            <!-- SECCIÓN 1 -->
+            <section id="intro" class="study-section">
+                <h2><i class="fas fa-bolt" style="color: #f7df1e;"></i> 1. Naturaleza y Sintaxis de JS</h2>
+                <p>
+                    JavaScript (JS) nació en 1995 como una herramienta para dar pequeñas interacciones a las frías páginas HTML de la época. Hoy es el rey indiscutible de la web, siendo capaz de construir desde animaciones Front-End hasta servidores pesados de Backend (gracias a Node.js).
+                </p>
+                <div class="topic-list">
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Lenguaje Interpretado:</strong> Es fundamental saber que JavaScript es un lenguaje <strong>Interpretado</strong>, no compilado. Esto significa que el navegador (por ejemplo, Google Chrome mediante su motor V8) lee el código y lo ejecuta en tiempo real, línea por línea.</span>
+                    </div>
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Comentarios:</strong> Para dejar notas en tu código o anular líneas temporalmente, puedes escribir un comentario de una sola línea anteponiendo dos barras inclinadas: <code>// comentario</code>. También existe el bloque multilínea usando <code>/* comentario */</code>.</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 2 -->
+            <section id="variables" class="study-section">
+                <h2><i class="fas fa-cube" style="color: #3b82f6;"></i> 2. Variables y Tipos de Datos</h2>
+                <p>
+                    Las variables son como cajas donde guardas información que tu programa necesitará más adelante. A lo largo de la historia de JS, la forma de crearlas ha evolucionado.
+                </p>
+                <div class="topic-list">
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Declaración de Variables:</strong> Antiguamente se usaba `var`. Hoy en día, la forma correcta de declarar una variable cuyo valor puede mutar (cambiar) es usando la palabra clave <strong>let</strong> (ejemplo: <code>let x = 0;</code>). Para valores que nunca cambiarán (como PI), usamos <code>const</code>.</span>
+                    </div>
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Tipos de Datos Oficiales:</strong> JavaScript tiene tipos primitivos como <em>string</em> (cadenas de texto como "Hola"), <em>number</em> (números como 10 o 3.14) y <em>boolean</em> (lógicos como true o false).</span>
+                    </div>
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>¡Trampa Común!:</strong> En lenguajes como C++ o Java, se separa a los enteros de los decimales usando tipos como `int` y `float`. Sin embargo, en JavaScript <strong>float NO es un tipo de dato</strong> nativo/oficial, ya que todo cae dentro del tipo general `number`.</span>
+                    </div>
+                </div>
+
+                <div class="code-container">
+                    <div class="code-header"><span>javascript</span><button class="btn-copy" onclick="copyCode(this)">Copiar</button></div>
+                    <pre class="code-example"><code>// Recomendado: Declarar variable que puede cambiar
+let x = 0;
+x = 5; // Reasignación válida
+
+// Recomendado: Declarar constante que no cambiará
+const pi = 3.1416;
+// pi = 4; -> ¡Esto daría un error fatal!
+
+// Ejemplos de tipos de datos en JS
+let nombre = "Juan";  // string
+let edad = 28;        // number
+let decimal = 15.5;   // sigue siendo number (no 'float')
+let esProfesor = true;// boolean</code></pre>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 3 -->
+            <section id="operadores" class="study-section">
+                <h2><i class="fas fa-equals" style="color: var(--accent-purple);"></i> 3. Operadores y Asignación</h2>
+                <p>
+                    Para hacer matemáticas o comparaciones, JS usa un conjunto de símbolos matemáticos. Hay que tener mucho cuidado para no confundir la "asignación" con la "comparación de igualdad".
+                </p>
+                <div class="topic-list">
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>El Operador de Asignación:</strong> El símbolo que se utiliza exclusivamente para <strong>asignar un valor</strong> o guardar un dato dentro de una variable es el signo de igual único: <strong>=</strong>.</span>
+                    </div>
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Operadores de Comparación:</strong> Para "preguntar" si algo es igual a otra cosa, utilizamos <code>==</code> (igualdad abstracta) o mejor aún <code>===</code> (igualdad estricta, que también verifica el tipo de dato).</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 4 -->
+            <section id="arrays" class="study-section">
+                <h2><i class="fas fa-layer-group" style="color: #10b981;"></i> 4. Arrays (Arreglos y Listas)</h2>
+                <p>
+                    Los Arrays son objetos superpoderosos en JS que te permiten almacenar una lista ordenada de múltiples elementos dentro de una sola variable. Los elementos se pueden acceder mediante su índice numérico (empezando desde el 0).
+                </p>
+                <div class="topic-list">
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Añadir elementos:</strong> El método nativo que permite añadir un nuevo elemento justo al <strong>final de un array</strong> se llama <strong>push()</strong>. Es probablemente el método de arrays que más usarás en tu vida como programador.</span>
+                    </div>
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Remover elementos:</strong> Su contraparte directa es <em>pop()</em>, el cual elimina y extrae el último elemento de la lista.</span>
+                    </div>
+                </div>
+
+                <div class="code-container">
+                    <div class="code-header"><span>javascript</span><button class="btn-copy" onclick="copyCode(this)">Copiar</button></div>
+                    <pre class="code-example"><code>// Creamos un array vacío
+let frutas = [];
+
+// Método que añade elementos al final
+frutas.push("Manzana");
+frutas.push("Banana");
+frutas.push("Cereza");
+
+// Resultado actual de frutas: ["Manzana", "Banana", "Cereza"]
+
+// Extraemos el último (Cereza)
+let ultimaFruta = frutas.pop();</code></pre>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 5 -->
+            <section id="interaccion" class="study-section">
+                <h2><i class="fas fa-comment-dots" style="color: #f43f5e;"></i> 5. Interacción Básica</h2>
+                <p>
+                    JavaScript se comunica con el usuario y con la consola para mostrar datos. 
+                </p>
+                <div class="topic-list">
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Consola:</strong> <code>console.log()</code> es el mejor amigo del programador, imprime texto silenciosamente en las herramientas de desarrollo del navegador.</span>
+                    </div>
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Alertas:</strong> Si necesitas interrumpir agresivamente la pantalla y mostrar un mensaje o aviso frontal en la pantalla del usuario, el método que usas es <strong>alert()</strong>.</span>
+                    </div>
+                </div>
+                
+                <div class="info-box">
+                    <h4>🎓 Resumen para Examen CertiWebs</h4>
+                    <p>JavaScript es <strong>Interpretado</strong>. Un comentario corto usa <strong>// comentario</strong>. Para declarar usas <strong>let x = 0;</strong>. Para mostrar un aviso usas <strong>alert()</strong>. El operador de asignación es <strong>=</strong>. Para añadir a un array usas <strong>push()</strong>. Y recuerda: <strong>float NO</strong> es un tipo de dato válido en la teoría estricta de JS.</p>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 6: Recursos Adicionales -->
+            <section id="resources" class="study-section">
+                <h2><i class="fas fa-video" style="color: #a855f7;"></i> 6. Recursos Audiovisuales</h2>
+                <p>Complementa tu estudio con este material en video y documentación oficial recomendada para dominar JavaScript.</p>
+                <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid var(--glass-border); box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                    <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" src="https://www.youtube.com/embed/i9Y11122c2M?rel=0" title="JavaScript Curso Desde Cero (freeCodeCamp Español)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="topic-list" style="margin-top: 2rem;">
+                    <a href="https://developer.mozilla.org/es/docs/Web/JavaScript" target="_blank" class="topic-item" style="text-decoration: none; align-items: center;">
+                        <i class="fas fa-external-link-alt" style="color: #f7df1e; font-size: 1.2rem; min-width: 24px; text-align: center;"></i>
+                        <span><strong>Documentación Oficial de JS (MDN):</strong> Referencia completa sobre funciones, arrays, objetos y APIs web.</span>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        function toggleTopic(element) {
+            const checkbox = element.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+            element.classList.toggle('completed', checkbox.checked);
+            updateProgress();
+        }
+        function updateProgress() {
+            const total = document.querySelectorAll('.topic-item').length;
+            const completed = document.querySelectorAll('.topic-item input:checked').length;
+            document.getElementById('reading-progress').style.width = Math.round((completed / total) * 100) + '%';
+        }
+        async function copyCode(button) {
+            const code = button.closest('.code-container').querySelector('code').innerText;
+            await navigator.clipboard.writeText(code);
+            button.innerText = '¡Copiado!';
+            setTimeout(() => button.innerText = 'Copiar', 2000);
+        }
+        
+        // Highlight active section in sidebar on scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('.study-section');
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+            document.querySelectorAll('.sidebar-nav a').forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href').substring(1) === current) {
+                    a.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CertiWebs - Plataforma de Certificación Técnica</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        :root {
+            --primary: #003366;
+            --primary-light: #004d99;
+            --secondary: #ff6b35;
+            --secondary-light: #ff855a;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            scroll-behavior: smooth;
+        }
+
+        /* Header Premium */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            margin: 0;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        /* Hero Section de Alto Impacto */
+        .hero {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/cubes.png');
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            text-wrap: balance;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .btn-cta-main {
+            background: var(--secondary);
+            color: white;
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 20px rgba(255, 107, 53, 0.3);
+            transition: all 0.3s;
+        }
+
+        .btn-cta-main:hover {
+            background: var(--secondary-light);
+            transform: translateY(-3px);
+            color: white;
+        }
+
+        .btn-cta-alt {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            border: 2px solid white;
+            transition: all 0.3s;
+        }
+
+        .btn-cta-alt:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Sección de Estadísticas */
+        .stats-strip {
+            background: white;
+            padding: 3rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            margin-top: -50px;
+            border-radius: 20px;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .stat-item {
+            text-align: center;
+            border-right: 1px solid #eee;
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        /* Beneficios */
+        .section-padding {
+            padding: 6rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.02);
+            height: 100%;
+            transition: all 0.3s;
+            border: 1px solid #f1f5f9;
+            text-align: center;
+            /* Centrado total */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .benefit-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(0, 51, 102, 0.06);
+            color: var(--primary);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Certificaciones Cards */
+        .cert-card-home {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            transition: all 0.3s;
+            text-align: center;
+            /* Centrado total */
+        }
+
+        .cert-card-home:hover {
+            transform: scale(1.03);
+        }
+
+        .cert-card-img {
+            height: 200px;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+        }
+
+        .cert-card-body {
+            padding: 2rem;
+        }
+
+        .cert-card-body h4 {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Modales Premium */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 51, 102, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 1040;
+            /* Ajustado para que las alertas salgan al frente */
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 450px;
+            position: relative;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Footer Moderno */
+        footer {
+            background: #0f172a;
+            color: white;
+            padding: 4rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .auth-buttons-header {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-header-login {
+            color: var(--text-dark);
+            font-weight: 700;
+            text-decoration: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 10px;
+            transition: all 0.2s;
+        }
+
+        .btn-header-login:hover {
+            background: #f1f5f9;
+        }
+
+        .btn-header-register {
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            text-decoration: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 10px;
+            transition: all 0.2s;
+        }
+
+        .btn-header-register:hover {
+            background: var(--primary-light);
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+            }
+
+            .stats-strip {
+                margin-top: 0;
+                border-radius: 0;
+            }
+
+            .stat-item {
+                border-right: none;
+                border-bottom: 1px solid #eee;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="home.html" class="logo">
+                <i class="fas fa-graduation-cap"></i> CertiWebs
+            </a>
+            <ul class="nav-links d-none d-lg-flex">
+                <li><a href="#beneficios">Beneficios</a></li>
+                <li><a href="#certificaciones">Certificaciones</a></li>
+                <li><a href="contact.html">Contacto</a></li>
+            </ul>
+            <div id="auth-nav-item">
+                <div class="auth-buttons-header">
+                    <a href="#" class="btn-header-login" onclick="showLoginModal()">Entrar</a>
+                    <a href="#" class="btn-header-register" onclick="showRegisterModal()">Empezar gratis</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content animate__animated animate__fadeIn">
+                <span class="badge bg-warning text-dark mb-3 px-3 py-2 rounded-pill fw-bold">NUEVA VERSIÓN 2.0</span>
+                <h1>Valida tu Talento con Certificaciones Oficiales</h1>
+                <p>La plataforma educativa líder para estudiantes de la UNL. Aprende, rinde exámenes técnicos y obtén
+                    certificados digitales con validez inmediata.</p>
+                <div class="hero-btns">
+                    <a href="#" onclick="showRegisterModal()" class="btn-cta-main">Crear Cuenta Ahora</a>
+                    <a href="#beneficios" class="btn-cta-alt">Saber más</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Strip -->
+        <section class="container">
+            <div class="stats-strip row g-0">
+                <div class="stat-item col-md-4">
+                    <span class="stat-number">2.5k+</span>
+                    <span class="stat-label">Estudiantes Activos</span>
+                </div>
+                <div class="stat-item col-md-4">
+                    <span class="stat-number">150+</span>
+                    <span class="stat-label">Exámenes Diarios</span>
+                </div>
+                <div class="stat-item col-md-4">
+                    <span class="stat-number">1.2k+</span>
+                    <span class="stat-label">Certificados Emitidos</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Beneficios -->
+        <section id="beneficios" class="section-padding container">
+            <div class="section-title">
+                <h2>¿Por qué elegir CertiWebs?</h2>
+                <p>Diseñado para potenciar tu carrera técnica desde el primer día.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i class="fas fa-bolt"></i></div>
+                        <h4>Resultados al Instante</h4>
+                        <p>No esperes días. Al finalizar tu examen, obtienes tu puntaje y feedback detallado de
+                            inmediato.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h4>Certificados Seguros</h4>
+                        <p>Nuestros certificados incluyen un código de verificación único para que empresas puedan
+                            validar tu talento.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i class="fas fa-mobile-alt"></i></div>
+                        <h4>Aprende en Cualquier Lugar</h4>
+                        <p>Plataforma 100% responsiva. Estudia desde tu celular, tablet o computadora sin problemas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certificaciones -->
+        <section id="certificaciones" class="section-padding bg-light">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Categorías Disponibles</h2>
+                    <p>Domina las tecnologías más demandadas del mercado.</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-3">
+                        <div class="cert-card-home">
+                            <div class="cert-card-img" style="background: #e44d26;"><i class="fab fa-html5"></i></div>
+                            <div class="cert-card-body">
+                                <h4>HTML5 & CSS3</h4>
+                                <p>Estructura y diseño web moderno.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="cert-card-home">
+                            <div class="cert-card-img" style="background: #f7df1e; color: #333;"><i
+                                    class="fab fa-js"></i></div>
+                            <div class="cert-card-body">
+                                <h4>JavaScript</h4>
+                                <p>Lógica y dinamismo frontend.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="cert-card-home">
+                            <div class="cert-card-img" style="background: #0078d4;"><i class="fas fa-network-wired"></i>
+                            </div>
+                            <div class="cert-card-body">
+                                <h4>Redes</h4>
+                                <p>Infraestructura y protocolos.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="cert-card-home">
+                            <div class="cert-card-img" style="background: #333;"><i class="fas fa-terminal"></i></div>
+                            <div class="cert-card-body">
+                                <h4>Sistemas</h4>
+                                <p>Administración y S.O.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section (Haciéndolo "Completo") -->
+        <section class="section-padding container">
+            <div class="section-title">
+                <h2>Preguntas Frecuentes</h2>
+            </div>
+            <div class="accordion" id="accordionFAQ" style="max-width: 800px; margin: 0 auto;">
+                <div class="accordion-item border-0 mb-3 shadow-sm rounded">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq1">
+                            ¿Los certificados tienen costo?
+                        </button>
+                    </h2>
+                    <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
+                        <div class="accordion-body">
+                            No, para los estudiantes de la UNL el acceso y la emisión de certificados es totalmente
+                            gratuito.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item border-0 mb-3 shadow-sm rounded">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq2">
+                            ¿Qué pasa si repruebo un examen?
+                        </button>
+                    </h2>
+                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
+                        <div class="accordion-body">
+                            Puedes volver a intentarlo después de repasar las guías de estudio. No hay límite de
+                            intentos.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modales -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')"
+                style="position: absolute; right: 1.5rem; top: 1rem; cursor: pointer; font-size: 1.5rem;">&times;</span>
+            <div class="text-center mb-4">
+                <i class="fas fa-user-circle fa-4x mb-3" style="color: var(--primary);"></i>
+                <h3>¡Hola de nuevo!</h3>
+                <p class="text-muted">Ingresa tus credenciales para entrar</p>
+            </div>
+            <form id="login-form">
+                <div id="login-msg" class="mb-3 text-center"
+                    style="display:none; color: #dc3545; font-size: 0.9rem; font-weight: 600; padding: 0.5rem; background: #fff5f5; border-radius: 8px;">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Usuario</label>
+                    <input type="text" id="login-username" class="form-control p-3 border-0 bg-light"
+                        placeholder="Tu usuario" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Contraseña</label>
+                    <input type="password" id="login-password" class="form-control p-3 border-0 bg-light"
+                        placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 p-3 fw-bold shadow"
+                    style="background: var(--primary); border: none; border-radius: 12px;">Iniciar Sesión</button>
+                
+                <div style="margin-top: 2rem; text-align: center; border-top: 1px solid #eee; padding-top: 1.5rem;">
+                    <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 1rem;">Conecta con el creador</p>
+                    <div style="display: flex; justify-content: center; gap: 1rem;">
+                        <a href="https://github.com/OctavioRamirez10" target="_blank" style="width: 40px; height: 40px; border-radius: 50%; background: rgba(0, 51, 102, 0.05); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; text-decoration: none; border: 1px solid var(--primary); transition: all 0.3s;" onmouseover="this.style.background='var(--primary)'; this.style.color='white'; this.style.transform='translateY(-2px)';" onmouseout="this.style.background='rgba(0, 51, 102, 0.05)'; this.style.color='var(--primary)'; this.style.transform='translateY(0)';">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/octavioramirez/" target="_blank" style="width: 40px; height: 40px; border-radius: 50%; background: rgba(0, 51, 102, 0.05); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; text-decoration: none; border: 1px solid var(--primary); transition: all 0.3s;" onmouseover="this.style.background='var(--primary)'; this.style.color='white'; this.style.transform='translateY(-2px)';" onmouseout="this.style.background='rgba(0, 51, 102, 0.05)'; this.style.color='var(--primary)'; this.style.transform='translateY(0)';">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')"
+                style="position: absolute; right: 1.5rem; top: 1rem; cursor: pointer; font-size: 1.5rem;">&times;</span>
+            <div class="text-center mb-4">
+                <i class="fas fa-user-plus fa-4x mb-3" style="color: var(--secondary);"></i>
+                <h3>Crear Cuenta</h3>
+                <p class="text-muted">Únete a la comunidad de CertiWebs</p>
+            </div>
+            <form id="register-form">
+                <div id="register-msg" class="mb-3 text-center"
+                    style="display:none; color: #dc3545; font-size: 0.9rem; font-weight: 600; padding: 0.5rem; background: #fff5f5; border-radius: 8px;">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Usuario</label>
+                    <input type="text" id="register-username" class="form-control p-3 border-0 bg-light"
+                        placeholder="Elige un nombre de usuario" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Email</label>
+                    <input type="email" id="register-email" class="form-control p-3 border-0 bg-light"
+                        placeholder="tu@email.com" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Contraseña</label>
+                    <input type="password" id="register-password" class="form-control p-3 border-0 bg-light"
+                        placeholder="Crea una clave segura" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 p-3 fw-bold shadow"
+                    style="background: var(--secondary); border: none; border-radius: 12px;">Registrarse</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h4 class="mb-4 fw-bold">CertiWebs</h4>
+                <p style="color: #94a3b8;">Plataforma de certificación técnica para la Facultad de Ingeniería y Ciencias
+                    Hídricas - UNL.</p>
+                <div class="mt-4 fs-4">
+                    <i class="fab fa-facebook me-3"></i>
+                    <i class="fab fa-twitter me-3"></i>
+                    <i class="fab fa-instagram"></i>
+                </div>
+            </div>
+            <div>
+                <h5 class="mb-4 fw-bold">Plataforma</h5>
+                <ul class="footer-links">
+                    <li><a href="#beneficios">Beneficios</a></li>
+                    <li><a href="#certificaciones">Certificaciones</a></li>
+                    <li><a href="verify.html">Verificar Certificado</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="mb-4 fw-bold">Soporte</h5>
+                <ul class="footer-links">
+                    <li><a href="contact.html">Contacto</a></li>
+                    <li><a href="#">Privacidad</a></li>
+                    <li><a href="#">Términos</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="text-center mt-5 pt-4" style="border-top: 1px solid rgba(255,255,255,0.1); color: #64748b;">
+            <p>&copy; 2025 CertiWebs. Desarrollado por Octavio Ramírez. Universidad Nacional del Litoral.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function showLoginModal() { document.getElementById('loginModal').style.display = 'flex'; }
+        function showRegisterModal() { document.getElementById('registerModal').style.display = 'flex'; }
+        function closeModal(modalId) { document.getElementById(modalId).style.display = 'none'; }
+        window.onclick = function (event) {
+            if (event.target.classList.contains('modal')) { event.target.style.display = 'none'; }
+        }
+    </script>
+</body>
+
+</html>

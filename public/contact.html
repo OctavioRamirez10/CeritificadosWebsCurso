@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - CertiWebs</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        .contact-page {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+
+        .glow-bg {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px; height: 800px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 60%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .contact-container {
+            max-width: 600px;
+            width: 100%;
+            padding: 4rem 3rem;
+        }
+
+        .contact-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .contact-header h1 {
+            color: white;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+        }
+
+        .contact-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        textarea.input-premium {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .top-nav {
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+        .top-nav .logo { font-size: 1.8rem; font-weight: 800; color: white; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            color: var(--primary);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.4);
+            border-color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="top-nav">
+        <a href="home.html" class="logo">
+            <i class="fas fa-graduation-cap" style="color: var(--primary);"></i> CertiWebs
+        </a>
+        <a href="home.html" class="btn-outline-premium"><i class="fas fa-arrow-left"></i> Volver</a>
+    </nav>
+
+    <main class="contact-page">
+        <div class="glow-bg"></div>
+        <div class="contact-container glass-panel">
+            <div class="contact-header">
+                <div style="width: 80px; height: 80px; background: rgba(59,130,246,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem auto;">
+                    <i class="fas fa-paper-plane" style="font-size: 2.5rem; color: var(--primary);"></i>
+                </div>
+                <h1>Soporte Técnico</h1>
+                <p>¿Tienes problemas con un examen o necesitas ayuda con tu certificado? Estamos aquí para ayudarte.</p>
+            </div>
+
+            <form id="contacto-form">
+                <div class="form-group">
+                    <label for="contact-name">Nombre Completo</label>
+                    <input type="text" id="contact-name" name="name" class="input-premium" placeholder="Ingresa tu nombre" required maxlength="60">
+                    <div class="char-counter" id="cnt-name">0 / 60</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contact-email">Correo Electrónico</label>
+                    <input type="email" id="contact-email" name="email" class="input-premium" placeholder="usuario@email.com" required maxlength="100">
+                    <div class="field-hint" id="hint-email"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contact-subject">Asunto</label>
+                    <input type="text" id="contact-subject" name="subject" class="input-premium" placeholder="Ej: Problema con certificado" required maxlength="100">
+                    <div class="char-counter" id="cnt-subject">0 / 100</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contact-message">Mensaje</label>
+                    <textarea id="contact-message" name="message" class="input-premium" placeholder="Describe tu problema con detalle..." required maxlength="1000"></textarea>
+                    <div class="char-counter" id="cnt-message">0 / 1000</div>
+                </div>
+                
+                <button type="submit" id="contact-submit" class="btn-premium" style="width: 100%; margin-top: 1rem; padding: 1.2rem;">
+                    Enviar Solicitud <i class="fas fa-paper-plane"></i>
+                </button>
+                
+                <div id="contact-status" style="display: none; margin-top: 1.5rem;"></div>
+            </form>
+
+            <!-- Apartado de Redes Sociales -->
+            <div style="margin-top: 3rem; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem;">
+                <h3 style="color: white; font-size: 1.2rem; margin-bottom: 1.5rem;">Mis Redes Sociales</h3>
+                <div style="display: flex; justify-content: center; gap: 1rem;">
+                    <a href="https://github.com/OctavioRamirez10" target="_blank" class="social-link" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/octavioramirez/" target="_blank" class="social-link" title="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="mailto:octaarami@gmail.com" class="social-link" title="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="main.js"></script>
+    <script>
+        // Sanitización visual básica
+        document.getElementById('contacto-form').addEventListener('input', function(e) {
+            if(e.target.tagName === 'INPUT' && e.target.type !== 'email') {
+                e.target.value = e.target.value.replace(/[<>]/g, '');
+            }
+        });
+
+        // Contadores de caracteres
+        function setupCounter(inputId, counterId, max) {
+            const input = document.getElementById(inputId);
+            const counter = document.getElementById(counterId);
+            if (!input || !counter) return;
+            input.addEventListener('input', function() {
+                const len = this.value.length;
+                counter.textContent = `${len} / ${max}`;
+                counter.className = 'char-counter';
+                if (len >= max) counter.classList.add('at-limit');
+                else if (len >= max * 0.85) counter.classList.add('near-limit');
+            });
+        }
+        setupCounter('contact-name', 'cnt-name', 60);
+        setupCounter('contact-subject', 'cnt-subject', 100);
+        setupCounter('contact-message', 'cnt-message', 1000);
+
+        // Validación en tiempo real del email
+        document.getElementById('contact-email').addEventListener('input', function() {
+            const val = this.value.trim();
+            const hint = document.getElementById('hint-email');
+            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!val) { this.classList.remove('is-valid','is-invalid'); hint.innerHTML = ''; return; }
+            if (!regex.test(val)) {
+                this.classList.remove('is-valid'); this.classList.add('is-invalid');
+                hint.className = 'field-hint hint-error';
+                hint.innerHTML = '<i class="fas fa-times-circle"></i> Email inválido';
+            } else {
+                this.classList.remove('is-invalid'); this.classList.add('is-valid');
+                hint.className = 'field-hint hint-ok';
+                hint.innerHTML = '<i class="fas fa-check-circle"></i> Email válido';
+            }
+        });
+
+        // Validación onSubmit
+        document.getElementById('contacto-form').addEventListener('submit', function(e) {
+            const emailInput = document.getElementById('contact-email');
+            const nameInput = document.getElementById('contact-name');
+            const msgInput = document.getElementById('contact-message');
+            const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!regexEmail.test(emailInput.value.trim()) || nameInput.value.trim().length < 3 || msgInput.value.trim().length < 10) {
+                e.preventDefault();
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Campos Inválidos',
+                    text: 'Por favor, asegúrate de ingresar un email válido, un nombre de al menos 3 caracteres y un mensaje descriptivo de más de 10 caracteres.',
+                    background: '#0f1f35',
+                    color: '#f0f6ff',
+                    confirmButtonColor: '#4f8ef7'
+                });
+            }
+        });
+    </script>
+</body>
+</html>

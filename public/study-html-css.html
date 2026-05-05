@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Estudio Avanzada: HTML & CSS - CertiWebs</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        body { background-color: var(--bg-base); color: var(--text-main); overflow-x: hidden; display: flex; flex-direction: column; min-height: 100vh; }
+        .top-nav { padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--glass-border); position: sticky; top: 0; z-index: 100; }
+        .top-nav .logo { font-size: 1.8rem; font-weight: 800; color: white; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        .progress-sticky { position: sticky; top: 80px; z-index: 99; background: var(--bg-surface); height: 4px; width: 100%; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #e34f26, #1572b6); width: 0%; transition: width 0.3s; }
+        .study-container { max-width: 1200px; margin: 4rem auto; padding: 0 2rem; display: grid; grid-template-columns: 280px 1fr; gap: 3rem; align-items: start; }
+        .study-header { grid-column: 1 / -1; margin-bottom: 2rem; text-align: center; }
+        .study-header h1 { font-size: 3rem; font-weight: 800; color: white; margin-bottom: 1rem; }
+        .study-header h1 span.html { color: #e34f26; text-shadow: 0 0 10px rgba(227,79,38,0.3); }
+        .study-header h1 span.css { color: #1572b6; text-shadow: 0 0 10px rgba(21,114,182,0.3); }
+        .study-header p { color: var(--text-muted); font-size: 1.2rem; max-width: 800px; margin: 0 auto; }
+        .study-sidebar { background: var(--bg-surface); border: 1px solid var(--glass-border); border-radius: 20px; padding: 2rem; position: sticky; top: 120px; max-height: calc(100vh - 150px); overflow-y: auto; }
+        .study-sidebar h3 { color: white; margin-bottom: 1.5rem; font-size: 1.2rem; }
+        .sidebar-nav { list-style: none; padding: 0; margin: 0; }
+        .sidebar-nav a { display: flex; align-items: center; gap: 10px; padding: 0.8rem 1rem; color: var(--text-muted); text-decoration: none; border-radius: 12px; margin-bottom: 0.5rem; transition: all 0.2s; font-weight: 500; }
+        .sidebar-nav a:hover, .sidebar-nav a.active { background: rgba(227, 79, 38, 0.1); color: #e34f26; }
+        .study-section { background: var(--bg-surface); border: 1px solid var(--glass-border); border-radius: 24px; padding: 3rem; margin-bottom: 3rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .study-section h2 { color: white; font-size: 1.8rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 15px; border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem; }
+        .study-section p { color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.7; font-size: 1.05rem; }
+        .topic-item { display: flex; align-items: flex-start; gap: 15px; padding: 1.2rem; border-radius: 12px; background: rgba(255,255,255,0.03); margin-bottom: 0.8rem; cursor: pointer; border: 1px solid var(--glass-border); transition: all 0.2s; }
+        .topic-item:hover { background: rgba(255,255,255,0.08); }
+        .topic-item.completed { background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.3); }
+        .topic-item input[type="checkbox"] { margin-top: 5px; width: 18px; height: 18px; cursor: pointer; }
+        .topic-item span { flex: 1; line-height: 1.5; color: #e2e8f0; }
+        .topic-item strong { color: white; }
+        .code-container { margin: 2rem 0; border-radius: 12px; overflow: hidden; background: #1e1e1e; border: 1px solid var(--glass-border); }
+        .code-header { background: #2d2d2d; padding: 0.8rem 1.5rem; display: flex; justify-content: space-between; align-items: center; color: #ccc; font-size: 0.9rem; }
+        .btn-copy { background: transparent; border: 1px solid #555; color: #ccc; padding: 4px 10px; border-radius: 6px; cursor: pointer; transition: all 0.2s; }
+        .btn-copy:hover { background: #444; color: white; }
+        .code-example { margin: 0; padding: 1.5rem; color: #d4d4d4; font-family: 'Consolas', monospace; font-size: 0.95rem; line-height: 1.6; overflow-x: auto; }
+        .info-box { background: rgba(21, 114, 182, 0.1); border-left: 4px solid #1572b6; padding: 1.5rem; border-radius: 0 12px 12px 0; margin: 2rem 0; }
+        .info-box h4 { color: #1572b6; margin-bottom: 0.5rem; font-size: 1.1rem; }
+        .info-box p { margin: 0; color: #e2e8f0; font-size: 0.95rem; }
+        .btn-group { display: flex; gap: 10px; margin-top: 2rem; flex-direction: column; }
+        
+        /* Custom Scrollbar */
+        .study-sidebar::-webkit-scrollbar { width: 6px; }
+        .study-sidebar::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 10px; }
+        .study-sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+        
+        @media (max-width: 900px) { .study-container { grid-template-columns: 1fr; } .study-sidebar { position: static; max-height: none; } }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <a href="studies.html" class="logo">
+            <i class="fas fa-graduation-cap" style="color: var(--primary);"></i> CertiWebs
+        </a>
+        <a href="studies.html" class="btn-outline-premium"><i class="fas fa-book"></i> Volver a Guías</a>
+    </nav>
+
+    <div class="progress-sticky"><div class="progress-fill" id="reading-progress"></div></div>
+
+    <div class="study-container">
+        <div class="study-header">
+            <h1><span class="html">HTML5</span> & <span class="css">CSS3</span>: <span>La Guía Definitiva</span></h1>
+            <p>Construye la estructura de la web con precisión matemática y dale una capa de diseño visual deslumbrante.</p>
+        </div>
+
+        <aside class="study-sidebar">
+            <h3>Índice del Curso</h3>
+            <ul class="sidebar-nav">
+                <li><a href="#html_intro" class="active"><i class="fab fa-html5"></i> 1. Fundamentos de HTML</a></li>
+                <li><a href="#html_tags"><i class="fas fa-code"></i> 2. Etiquetas y Estructuras</a></li>
+                <li><a href="#css_intro"><i class="fab fa-css3-alt"></i> 3. ¿Qué es CSS?</a></li>
+                <li><a href="#css_selectors"><i class="fas fa-mouse-pointer"></i> 4. Selectores</a></li>
+                <li><a href="#css_box"><i class="fas fa-box"></i> 5. Modelo de Caja y Posición</a></li>
+                <li><a href="#resources"><i class="fas fa-video"></i> 6. Recursos Audiovisuales</a></li>
+            </ul>
+            <div class="btn-group">
+                <a href="exam.html?exam=html" class="btn-premium" style="background: linear-gradient(135deg, #e34f26 0%, #a33516 100%); width: 100%; text-align: center;">Examen HTML</a>
+                <a href="exam.html?exam=css" class="btn-premium" style="background: linear-gradient(135deg, #1572b6 0%, #0c4d7d 100%); width: 100%; text-align: center;">Examen CSS</a>
+            </div>
+        </aside>
+
+        <div class="study-main-content">
+            <!-- SECCIÓN 1 -->
+            <section id="html_intro" class="study-section">
+                <h2><i class="fab fa-html5" style="color: #e34f26;"></i> 1. Fundamentos de HTML</h2>
+                <p>
+                    <strong>HTML</strong> es el esqueleto de todo sitio web. Su sigla significa <em>HyperText Markup Language</em> (Lenguaje de Marcado de Hipertexto). No es un lenguaje de programación, sino un lenguaje de etiquetas que le dice al navegador web qué elementos existen en la página (párrafos, títulos, listas, imágenes).
+                </p>
+                <div class="topic-list">
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>La etiqueta Raíz:</strong> Todo documento HTML válido y bien formado debe tener todo su contenido (head y body) englobado dentro de la etiqueta principal <strong>&lt;html&gt;</strong>. Sin ella, el documento está roto.</span>
+                    </div>
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Extensiones de archivo:</strong> Cuando guardas tu código HTML en tu computadora, puedes usar tanto la extensión moderna <strong>.html</strong> como la versión histórica corta <strong>.htm</strong>. ¡Ambas funcionan y son válidas!</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 2 -->
+            <section id="html_tags" class="study-section">
+                <h2><i class="fas fa-code" style="color: #f59e0b;"></i> 2. Etiquetas, Textos y Listas</h2>
+                <p>
+                    Las etiquetas se escriben entre corchetes angulares <code>&lt;etiqueta&gt;</code> y casi siempre tienen una etiqueta de cierre <code>&lt;/etiqueta&gt;</code>.
+                </p>
+                <div class="topic-list">
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Encabezados (Headings):</strong> HTML tiene 6 niveles jerárquicos de títulos. El más importante, principal y <strong>más grande es el &lt;h1&gt;</strong>. El más pequeño y menos importante es el <code>&lt;h6&gt;</code>.</span>
+                    </div>
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Saltos de Línea:</strong> Si estás escribiendo un párrafo (<code>&lt;p&gt;</code>) y necesitas forzar al texto a ir hacia abajo (dar un enter), la etiqueta vacía y correcta para crear un salto de línea es <strong>&lt;br&gt;</strong> (break).</span>
+                    </div>
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Enlaces e Hipervínculos:</strong> El poder de la web es saltar de una página a otra. Para crear un enlace usamos la etiqueta <code>&lt;a&gt;</code> (anchor). El atributo fundamental que especifica hacia dónde viajará el usuario al hacer clic es el atributo <strong>href</strong>.</span>
+                    </div>
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Listas:</strong> Si quieres hacer una lista con viñetas (desordenada) usas <code>&lt;ul&gt;</code>. Pero si necesitas que la lista tenga 1, 2, 3... (una lista <strong>ordenada</strong>), la etiqueta correcta es <strong>&lt;ol&gt;</strong> (Ordered List).</span>
+                    </div>
+                </div>
+
+                <div class="code-container">
+                    <div class="code-header"><span>html</span><button class="btn-copy" onclick="copyCode(this)">Copiar</button></div>
+                    <pre class="code-example"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt; &lt;!-- Engloba absolutamente todo --&gt;
+    &lt;head&gt;
+        &lt;title&gt;Mi primera web&lt;/title&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;h1&gt;Título Más Grande de HTML&lt;/h1&gt;
+        &lt;p&gt;
+            Este es un párrafo normal.&lt;br&gt;
+            Y este texto está una línea más abajo gracias al br.
+        &lt;/p&gt;
+        
+        &lt;h3&gt;Mis Sitios Favoritos:&lt;/h3&gt;
+        &lt;ol&gt; &lt;!-- Lista Ordenada con números --&gt;
+            &lt;li&gt;&lt;a href="https://google.com"&gt;El atributo href define el link a Google&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://certiwebs.com"&gt;CertiWebs&lt;/a&gt;&lt;/li&gt;
+        &lt;/ol&gt;
+    &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 3 -->
+            <section id="css_intro" class="study-section">
+                <h2><i class="fab fa-css3-alt" style="color: #1572b6;"></i> 3. ¿Qué es CSS?</h2>
+                <p>
+                    Mientras HTML pone los cimientos, <strong>CSS</strong> pone la pintura, la decoración y ordena el tamaño de las habitaciones.
+                </p>
+                <div class="topic-list">
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Significado:</strong> CSS significa <em>Cascading Style Sheets</em>, o en español: Hojas de Estilo en Cascada. Se llama "cascada" porque las reglas que escribes abajo pisan o modifican a las reglas que escribiste más arriba.</span>
+                    </div>
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Colores:</strong> La propiedad universal y correcta de CSS para cambiar estrictamente el color del "fondo" de cualquier elemento o de toda la página es <strong>background-color</strong>.</span>
+                    </div>
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Comentarios en CSS:</strong> Cuando quieres dejar un texto para el programador que el navegador ignore por completo, la sintaxis en CSS es: <strong>/* comentario */</strong>.</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 4 -->
+            <section id="css_selectors" class="study-section">
+                <h2><i class="fas fa-mouse-pointer" style="color: var(--primary);"></i> 4. Selectores CSS</h2>
+                <p>
+                    Para aplicar un estilo, primero debes "apuntar" o "seleccionar" el elemento HTML al que quieres modificar.
+                </p>
+                <div class="topic-list">
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Selector de Etiqueta:</strong> Si escribes <code>h1 { color: red; }</code>, cambiarás TODOS los h1 de tu web.</span>
+                    </div>
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Selector de Clase:</strong> Las clases permiten agrupar elementos que tú quieras (usando `class="..."` en HTML). En CSS, para seleccionar y estilizar a los elementos que tienen una clase, debes anteponer un <strong>punto (.)</strong>. Ejemplo: <strong>.clase</strong>.</span>
+                    </div>
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Selector de ID:</strong> Para apuntar a un único y exclusivo elemento de la web, se usa el hashtag (`#miId`).</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 5 -->
+            <section id="css_box" class="study-section">
+                <h2><i class="fas fa-box" style="color: #10b981;"></i> 5. Modelo de Caja, Unidades y Posición</h2>
+                <p>
+                    Cada elemento en la web es literalmente un rectángulo, un bloque o una "caja". Comprender cómo manipular estas cajas es el secreto de todo diseñador Frontend Senior.
+                </p>
+                <div class="topic-list">
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Espacios e Interiores:</strong> La propiedad de CSS que se encarga específicamente de controlar el <em>espacio interno</em> (la distancia entre el borde de la caja y el contenido como el texto dentro de ella) es el <strong>padding</strong>. (Mientras que <em>margin</em> controla la distancia externa hacia otros elementos vecinos).</span>
+                    </div>
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Unidades Relativas:</strong> Si no quieres usar pixeles rígidos (`px`), puedes usar unidades relativas. La unidad que en CSS es estrictamente relativa al <em>tamaño de la fuente</em> (font-size) actual del elemento padre se llama <strong>em</strong>. (Si la letra mide 16px, 2em será equivalente a 32px).</span>
+                    </div>
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Posicionamiento (Position):</strong> Puedes hacer que elementos floten (fixed) o se muevan (relative/absolute). Sin embargo, si nunca modificas nada, el valor por defecto de la propiedad <em>position</em> de cualquier elemento en la web es <strong>static</strong>.</span>
+                    </div>
+                </div>
+
+                <div class="code-container">
+                    <div class="code-header"><span>css</span><button class="btn-copy" onclick="copyCode(this)">Copiar</button></div>
+                    <pre class="code-example"><code>/* comentario en css para organizar */
+
+.mi-tarjeta {
+    /* El punto (.) selecciona clases */
+    
+    background-color: #202020; /* Color de fondo */
+    
+    padding: 2em; 
+    /* Espacio interno de 2x el tamaño de letra (em) */
+    
+    margin: 20px;
+    /* Espacio EXTERNO, aleja a esta caja de los demás */
+    
+    position: static; 
+    /* Static: posición normal (viene así por defecto) */
+}</code></pre>
+                </div>
+                
+                <div class="info-box">
+                    <h4>🎓 Resumen para Examen CertiWebs</h4>
+                    <p>
+                        <strong>HTML:</strong> <em>HyperText Markup Language</em>. La etiqueta principal es <strong>&lt;html&gt;</strong>. Extensiones válidas son <strong>.htm y .html</strong>. <strong>&lt;h1&gt;</strong> es el título más grande. <strong>&lt;br&gt;</strong> hace un salto de línea. Las listas ordenadas usan <strong>&lt;ol&gt;</strong>. El enlace se define con el atributo <strong>href</strong>.<br><br>
+                        <strong>CSS:</strong> <em>Cascading Style Sheets</em>. Seleccionas una clase con un punto <strong>.clase</strong>. Se comenta con <strong>/* comentario */</strong>. El fondo se cambia con <strong>background-color</strong>. <strong>padding</strong> es el espacio interno. La unidad <strong>em</strong> es relativa al tamaño de fuente. La posición por defecto es <strong>static</strong>.
+                    </p>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 6: Recursos Adicionales -->
+            <section id="resources" class="study-section">
+                <h2><i class="fas fa-video" style="color: #a855f7;"></i> 6. Recursos Audiovisuales</h2>
+                <p>Complementa tu estudio con este material en video y documentación oficial recomendada para profundizar en el desarrollo web.</p>
+                <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid var(--glass-border); box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                    <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" src="https://www.youtube.com/embed/A2Wp-q8Y-8s?rel=0" title="HTML y CSS Curso Desde Cero (freeCodeCamp Español)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="topic-list" style="margin-top: 2rem;">
+                    <a href="https://developer.mozilla.org/es/docs/Web/HTML" target="_blank" class="topic-item" style="text-decoration: none; align-items: center;">
+                        <i class="fas fa-external-link-alt" style="color: #e34f26; font-size: 1.2rem; min-width: 24px; text-align: center;"></i>
+                        <span><strong>Documentación Oficial de HTML (MDN):</strong> Referencia completa de todas las etiquetas y atributos HTML.</span>
+                    </a>
+                    <a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" class="topic-item" style="text-decoration: none; align-items: center;">
+                        <i class="fas fa-external-link-alt" style="color: #1572b6; font-size: 1.2rem; min-width: 24px; text-align: center;"></i>
+                        <span><strong>Documentación Oficial de CSS (MDN):</strong> Guías, selectores, propiedades y valores de CSS.</span>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        function toggleTopic(element) {
+            const checkbox = element.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+            element.classList.toggle('completed', checkbox.checked);
+            updateProgress();
+        }
+        function updateProgress() {
+            const total = document.querySelectorAll('.topic-item').length;
+            const completed = document.querySelectorAll('.topic-item input:checked').length;
+            document.getElementById('reading-progress').style.width = Math.round((completed / total) * 100) + '%';
+        }
+        async function copyCode(button) {
+            const code = button.closest('.code-container').querySelector('code').innerText;
+            await navigator.clipboard.writeText(code);
+            button.innerText = '¡Copiado!';
+            setTimeout(() => button.innerText = 'Copiar', 2000);
+        }
+        
+        // Highlight active section in sidebar on scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('.study-section');
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+            document.querySelectorAll('.sidebar-nav a').forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href').substring(1) === current) {
+                    a.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

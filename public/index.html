@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - CertiWebs</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+        body {
+            background: var(--bg-base);
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated background blobs */
+        body::before, body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            animation: blobFloat 12s ease-in-out infinite alternate;
+        }
+        body::before {
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(79,142,247,0.15) 0%, transparent 70%);
+            top: -150px; left: -100px;
+        }
+        body::after {
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(167,139,250,0.12) 0%, transparent 70%);
+            bottom: -100px; right: -80px;
+            animation-delay: -6s;
+        }
+        @keyframes blobFloat {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(30px, 20px) scale(1.08); }
+        }
+
+        .login-container {
+            background: rgba(15, 31, 53, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(79, 142, 247, 0.18);
+            width: 850px;
+            max-width: 95vw;
+            display: flex;
+            border-radius: 28px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255,255,255,0.04);
+            overflow: hidden;
+            animation: slideIn 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(40px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Left info panel */
+        .login-info {
+            flex: 1.1;
+            background: linear-gradient(145deg, #0f2548 0%, #06183a 100%);
+            color: white;
+            padding: 4rem 3.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .login-info::before {
+            content: '';
+            position: absolute;
+            width: 350px; height: 350px;
+            background: radial-gradient(circle, rgba(79,142,247,0.25) 0%, transparent 70%);
+            top: -80px; right: -80px;
+            pointer-events: none;
+        }
+        .login-info::after {
+            content: '';
+            position: absolute;
+            width: 250px; height: 250px;
+            background: radial-gradient(circle, rgba(167,139,250,0.2) 0%, transparent 70%);
+            bottom: -60px; left: -40px;
+            pointer-events: none;
+        }
+        .login-info .logo-mark {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+        .login-info .logo-mark i { color: var(--primary); }
+        .login-info .logo-mark span {
+            background: linear-gradient(90deg, #4f8ef7, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .login-info h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 1.2rem;
+            line-height: 1.25;
+            position: relative;
+            z-index: 1;
+        }
+        .login-info p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: rgba(240,246,255,0.7);
+            position: relative;
+            z-index: 1;
+            margin-bottom: 2.5rem;
+        }
+        .info-badges {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+        .info-badge {
+            background: rgba(79,142,247,0.12);
+            border: 1px solid rgba(79,142,247,0.25);
+            padding: 0.8rem 1.2rem;
+            border-radius: 12px;
+            text-align: center;
+            min-width: 80px;
+        }
+        .info-badge i { display: block; font-size: 1.4rem; margin-bottom: 0.4rem; color: var(--primary); }
+        .info-badge span { font-size: 0.8rem; font-weight: 600; color: rgba(255,255,255,0.8); }
+
+        /* Right form panel */
+        .login-form-side {
+            width: 380px;
+            padding: 3rem 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow-y: auto;
+        }
+
+        .form-header { margin-bottom: 2rem; }
+        .form-header h3 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 0.4rem;
+        }
+        .form-header p { color: var(--text-muted); font-size: 0.9rem; }
+
+        .form-group { margin-bottom: 1.3rem; }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .input-wrapper > i.field-icon {
+            position: absolute;
+            left: 1rem;
+            color: var(--text-muted);
+            pointer-events: none;
+            font-size: 0.95rem;
+            z-index: 1;
+        }
+        .input-wrapper input {
+            width: 100%;
+            padding: 0.85rem 1rem 0.85rem 2.8rem;
+            border: 1.5px solid rgba(79,142,247,0.18);
+            border-radius: 12px;
+            font-size: 0.97rem;
+            font-family: 'Outfit', sans-serif;
+            transition: all 0.25s;
+            background: rgba(6, 13, 26, 0.6);
+            color: var(--text-main);
+        }
+        .input-wrapper input::placeholder { color: rgba(125,160,196,0.5); }
+        .input-wrapper input:focus {
+            border-color: var(--primary);
+            outline: none;
+            background: rgba(6, 13, 26, 0.9);
+            box-shadow: 0 0 0 3px rgba(79, 142, 247, 0.2);
+        }
+        .input-wrapper input.is-valid { border-color: var(--accent-success); box-shadow: 0 0 0 3px rgba(52,211,153,0.15); }
+        .input-wrapper input.is-invalid { border-color: var(--accent-error); box-shadow: 0 0 0 3px rgba(248,113,113,0.15); }
+
+        .btn-toggle-pass {
+            position: absolute;
+            right: 0.9rem;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: color 0.2s;
+            padding: 0;
+            z-index: 2;
+        }
+        .btn-toggle-pass:hover { color: var(--text-main); }
+
+        .field-hint {
+            font-size: 0.76rem;
+            margin-top: 0.35rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            min-height: 1.1rem;
+        }
+        .field-hint.hint-error { color: var(--accent-error); }
+        .field-hint.hint-ok { color: var(--accent-success); }
+
+        .password-strength { margin-top: 0.5rem; }
+        .strength-bar { height: 4px; border-radius: 4px; background: rgba(255,255,255,0.06); overflow: hidden; margin-bottom: 0.25rem; }
+        .strength-fill { height: 100%; border-radius: 4px; transition: width 0.35s ease, background 0.35s ease; width: 0%; }
+        .strength-weak .strength-fill  { background: var(--accent-error); width: 25%; }
+        .strength-fair .strength-fill  { background: var(--accent-warning); width: 50%; }
+        .strength-good .strength-fill  { background: #38bdf8; width: 75%; }
+        .strength-strong .strength-fill { background: var(--accent-success); width: 100%; }
+        .strength-label { font-size: 0.73rem; color: var(--text-muted); }
+        .strength-label span { font-weight: 700; }
+
+        .btn-auth {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            font-family: 'Outfit', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 0.5rem;
+            box-shadow: 0 4px 20px rgba(79, 142, 247, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        .btn-auth:hover {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #1d4ed8 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(79, 142, 247, 0.4);
+        }
+        .btn-auth:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(79,142,247,0.15);
+        }
+        .divider span { color: var(--text-muted); font-size: 0.8rem; white-space: nowrap; }
+
+        .toggle-form {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        .toggle-form a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.2s;
+        }
+        .toggle-form a:hover { color: var(--accent-cyan); }
+
+        /* Responsive */
+        @media (max-width: 860px) {
+            .login-info { display: none; }
+            .login-container { width: 460px; }
+            .login-form-side { width: 100%; padding: 3rem 2rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-container">
+        <!-- Panel izquierdo informativo -->
+        <div class="login-info">
+            <a href="home.html" class="logo-mark">
+                <i class="fas fa-graduation-cap"></i>
+                <span>CertiWebs</span>
+            </a>
+            <h2>Desbloquea Tu Potencial</h2>
+            <p>Domina nuevas habilidades, supera desafíos técnicos y obtén certificaciones digitales exclusivas que catapultarán tu carrera en el mundo tecnológico.</p>
+            <div class="info-badges">
+                <div class="info-badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Máxima Seguridad</span>
+                </div>
+                <div class="info-badge">
+                    <i class="fas fa-rocket"></i>
+                    <span>Acceso Inmediato</span>
+                </div>
+                <div class="info-badge">
+                    <i class="fas fa-award"></i>
+                    <span>Certificación Oficial</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel derecho: Login -->
+        <div class="login-form-side" id="login-section">
+            <div class="form-header">
+                <h3>Bienvenido de Nuevo</h3>
+                <p>Estamos listos para verte brillar. Ingresa a tu panel de control.</p>
+            </div>
+            <form id="login-form-full">
+                <div class="form-group">
+                    <label for="login-username">Usuario</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user field-icon"></i>
+                        <input type="text" id="login-username" placeholder="Tu usuario" required maxlength="20" autocomplete="username">
+                    </div>
+                    <div class="field-hint" id="login-username-hint"></div>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Contraseña</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock field-icon"></i>
+                        <input type="password" id="login-password" placeholder="••••••••" required maxlength="64" autocomplete="current-password">
+                        <button type="button" class="btn-toggle-pass" id="toggle-login-pass" title="Mostrar contraseña">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn-auth" id="login-submit-btn">
+                    <i class="fas fa-sign-in-alt"></i> Entrar
+                </button>
+                
+                <div style="margin-top: 2rem; text-align: center; border-top: 1px solid rgba(79,142,247,0.15); padding-top: 1.5rem;">
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">Conecta con el creador</p>
+                    <div style="display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap;">
+                        <a href="https://github.com/OctavioRamirez10" target="_blank" title="GitHub" style="width: 40px; height: 40px; border-radius: 50%; background: rgba(79,142,247,0.1); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; text-decoration: none; border: 1px solid var(--primary); transition: all 0.3s;" onmouseover="this.style.background='var(--primary)'; this.style.color='white'; this.style.transform='translateY(-2px)';" onmouseout="this.style.background='rgba(79,142,247,0.1)'; this.style.color='var(--primary)'; this.style.transform='translateY(0)';">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@octavioramirez7743" target="_blank" title="YouTube" style="width: 40px; height: 40px; border-radius: 50%; background: rgba(220,38,38,0.1); color: #ef4444; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; text-decoration: none; border: 1px solid #ef4444; transition: all 0.3s;" onmouseover="this.style.background='#ef4444'; this.style.color='white'; this.style.transform='translateY(-2px)';" onmouseout="this.style.background='rgba(220,38,38,0.1)'; this.style.color='#ef4444'; this.style.transform='translateY(0)';">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="mailto:octaarami@gmail.com" title="octaarami@gmail.com" style="width: 40px; height: 40px; border-radius: 50%; background: rgba(16,185,129,0.1); color: #10b981; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; text-decoration: none; border: 1px solid #10b981; transition: all 0.3s;" onmouseover="this.style.background='#10b981'; this.style.color='white'; this.style.transform='translateY(-2px)';" onmouseout="this.style.background='rgba(16,185,129,0.1)'; this.style.color='#10b981'; this.style.transform='translateY(0)';">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                        <a href="https://wa.me/543424324206" target="_blank" title="+54 342 432-4206" style="width: 40px; height: 40px; border-radius: 50%; background: rgba(34,197,94,0.1); color: #22c55e; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; text-decoration: none; border: 1px solid #22c55e; transition: all 0.3s;" onmouseover="this.style.background='#22c55e'; this.style.color='white'; this.style.transform='translateY(-2px)';" onmouseout="this.style.background='rgba(34,197,94,0.1)'; this.style.color='#22c55e'; this.style.transform='translateY(0)';">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/octavio-ramirez-425053400/" target="_blank" title="LinkedIn" style="width: 40px; height: 40px; border-radius: 50%; background: rgba(59,130,246,0.1); color: #3b82f6; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; text-decoration: none; border: 1px solid #3b82f6; transition: all 0.3s;" onmouseover="this.style.background='#3b82f6'; this.style.color='white'; this.style.transform='translateY(-2px)';" onmouseout="this.style.background='rgba(59,130,246,0.1)'; this.style.color='#3b82f6'; this.style.transform='translateY(0)';">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+            </form>
+            <div class="divider"><span>¿No tienes cuenta?</span></div>
+            <p class="toggle-form"><a href="#" onclick="toggleForms()">Regístrate gratis aquí</a></p>
+        </div>
+
+        <!-- Panel derecho: Registro -->
+        <div class="login-form-side" id="register-section" style="display: none;">
+            <div class="form-header">
+                <h3>Comienza Tu Viaje</h3>
+                <p>Crea tu cuenta gratuita y da el primer paso hacia la maestría técnica.</p>
+            </div>
+            <form id="register-form-full">
+                <div class="form-group">
+                    <label for="register-username">Nombre de Usuario</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user field-icon"></i>
+                        <input type="text" id="register-username" placeholder="Ej: juanperez" required maxlength="20" minlength="4" autocomplete="username">
+                    </div>
+                    <div class="field-hint" id="reg-user-hint"></div>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope field-icon"></i>
+                        <input type="email" id="register-email" placeholder="juan@correo.com" required maxlength="100" autocomplete="email">
+                    </div>
+                    <div class="field-hint" id="reg-email-hint"></div>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Contraseña</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock field-icon"></i>
+                        <input type="password" id="register-password" placeholder="Crea una clave segura" required maxlength="64" autocomplete="new-password">
+                        <button type="button" class="btn-toggle-pass" id="toggle-reg-pass" title="Mostrar contraseña">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="password-strength" id="pass-strength">
+                        <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+                        <div class="strength-label">Fortaleza: <span id="strength-text">—</span></div>
+                    </div>
+                    <div class="field-hint" id="reg-pass-hint"></div>
+                </div>
+                <button type="submit" class="btn-auth" id="register-submit-btn">
+                    <i class="fas fa-user-plus"></i> Registrarse
+                </button>
+            </form>
+            <div class="divider"><span>¿Ya tienes cuenta?</span></div>
+            <p class="toggle-form"><a href="#" onclick="toggleForms()">Iniciar sesión aquí</a></p>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        // Toggle entre login y registro
+        function toggleForms() {
+            const loginSection = document.getElementById('login-section');
+            const registerSection = document.getElementById('register-section');
+            if (loginSection.style.display === 'none') {
+                loginSection.style.display = 'flex';
+                registerSection.style.display = 'none';
+            } else {
+                loginSection.style.display = 'none';
+                registerSection.style.display = 'flex';
+            }
+        }
+
+        // Toggle mostrar/ocultar contraseña
+        function setupPassToggle(btnId, inputId) {
+            const btn = document.getElementById(btnId);
+            const input = document.getElementById(inputId);
+            if (!btn || !input) return;
+            btn.addEventListener('click', () => {
+                const isPass = input.type === 'password';
+                input.type = isPass ? 'text' : 'password';
+                btn.querySelector('i').className = isPass ? 'fas fa-eye-slash' : 'fas fa-eye';
+            });
+        }
+        setupPassToggle('toggle-login-pass', 'login-password');
+        setupPassToggle('toggle-reg-pass', 'register-password');
+
+        // Validación en tiempo real del username (login)
+        document.getElementById('login-username').addEventListener('input', function() {
+            const val = this.value.trim();
+            const hint = document.getElementById('login-username-hint');
+            const loginRegex = /^[a-zA-Z0-9_@.\-\s]+$/;
+            if (!val) { this.classList.remove('is-valid','is-invalid'); hint.innerHTML = ''; return; }
+            if (!loginRegex.test(val)) {
+                this.classList.remove('is-valid'); this.classList.add('is-invalid');
+                hint.className = 'field-hint hint-error';
+                hint.innerHTML = '<i class="fas fa-times-circle"></i> Caracteres no permitidos';
+            } else {
+                this.classList.remove('is-invalid'); this.classList.add('is-valid');
+                hint.className = 'field-hint hint-ok';
+                hint.innerHTML = '<i class="fas fa-check-circle"></i> OK';
+            }
+        });
+
+        // Validación en tiempo real: username registro
+        document.getElementById('register-username').addEventListener('input', function() {
+            const val = this.value.trim();
+            const hint = document.getElementById('reg-user-hint');
+            const regex = /^[a-zA-Z0-9_]{4,20}$/;
+            if (!val) { this.classList.remove('is-valid','is-invalid'); hint.innerHTML = ''; return; }
+            if (!regex.test(val)) {
+                this.classList.remove('is-valid'); this.classList.add('is-invalid');
+                hint.className = 'field-hint hint-error';
+                hint.innerHTML = '<i class="fas fa-times-circle"></i> 4–20 caracteres: letras, números o guión bajo';
+            } else {
+                this.classList.remove('is-invalid'); this.classList.add('is-valid');
+                hint.className = 'field-hint hint-ok';
+                hint.innerHTML = '<i class="fas fa-check-circle"></i> Nombre de usuario válido';
+            }
+        });
+
+        // Validación email registro
+        document.getElementById('register-email').addEventListener('input', function() {
+            const val = this.value.trim();
+            const hint = document.getElementById('reg-email-hint');
+            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!val) { this.classList.remove('is-valid','is-invalid'); hint.innerHTML = ''; return; }
+            if (!regex.test(val)) {
+                this.classList.remove('is-valid'); this.classList.add('is-invalid');
+                hint.className = 'field-hint hint-error';
+                hint.innerHTML = '<i class="fas fa-times-circle"></i> Email inválido';
+            } else {
+                this.classList.remove('is-invalid'); this.classList.add('is-valid');
+                hint.className = 'field-hint hint-ok';
+                hint.innerHTML = '<i class="fas fa-check-circle"></i> Email válido';
+            }
+        });
+
+        // Indicador de fortaleza de contraseña
+        document.getElementById('register-password').addEventListener('input', function() {
+            const val = this.value;
+            const strengthBar = document.getElementById('pass-strength');
+            const fill = document.getElementById('strength-fill');
+            const text = document.getElementById('strength-text');
+            const hint = document.getElementById('reg-pass-hint');
+            strengthBar.className = 'password-strength';
+
+            if (!val) {
+                fill.style.width = '0%';
+                text.textContent = '—';
+                hint.innerHTML = '';
+                this.classList.remove('is-valid','is-invalid');
+                return;
+            }
+            let score = 0;
+            if (val.length >= 6) score++;
+            if (val.length >= 10) score++;
+            if (/[A-Z]/.test(val)) score++;
+            if (/[0-9]/.test(val)) score++;
+            if (/[^a-zA-Z0-9]/.test(val)) score++;
+
+            const levels = ['', 'strength-weak', 'strength-fair', 'strength-good', 'strength-strong', 'strength-strong'];
+            const labels = ['', 'Débil', 'Regular', 'Buena', 'Fuerte', 'Muy fuerte'];
+            const widths = ['0%', '25%', '50%', '75%', '100%', '100%'];
+            strengthBar.classList.add(levels[score]);
+            fill.style.width = widths[score];
+            text.textContent = labels[score] || '—';
+
+            if (val.length < 6 || !/\d/.test(val) || !/[a-zA-Z]/.test(val)) {
+                this.classList.remove('is-valid'); this.classList.add('is-invalid');
+                hint.className = 'field-hint hint-error';
+                hint.innerHTML = '<i class="fas fa-times-circle"></i> Mínimo 6 caracteres, una letra y un número';
+            } else {
+                this.classList.remove('is-invalid'); this.classList.add('is-valid');
+                hint.className = 'field-hint hint-ok';
+                hint.innerHTML = '<i class="fas fa-check-circle"></i> Contraseña válida';
+            }
+        });
+
+        // Submit Login
+        document.getElementById('login-form-full').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value;
+            const btn = document.getElementById('login-submit-btn');
+
+            const loginRegex = /^[a-zA-Z0-9_@.\-\s]+$/;
+            if (!username || !password) {
+                Swal.fire({ icon: 'warning', title: 'Campos vacíos', text: 'Por favor completa todos los campos.', background: '#0f1f35', color: '#f0f6ff', confirmButtonColor: '#4f8ef7' });
+                return;
+            }
+            if (!loginRegex.test(username)) {
+                Swal.fire({ icon: 'warning', title: 'Usuario Inválido', text: 'El nombre de usuario contiene caracteres no permitidos.', background: '#0f1f35', color: '#f0f6ff', confirmButtonColor: '#4f8ef7' });
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Entrando...';
+
+            try {
+                await auth.iniciarSesion(username, password);
+                Swal.fire({
+                    title: `¡Bienvenido, ${username}!`,
+                    text: 'Iniciando sesión...',
+                    icon: 'success',
+                    timer: 1500,
+                    showConfirmButton: false,
+                    background: '#0f1f35',
+                    color: '#f0f6ff',
+                    willClose: () => { window.location.href = 'dashboard.html'; }
+                });
+            } catch (error) {
+                Swal.fire({ icon: 'error', title: 'Error de Acceso', text: error.message, background: '#0f1f35', color: '#f0f6ff', confirmButtonColor: '#4f8ef7' });
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Entrar';
+            }
+        });
+
+        // Submit Registro
+        document.getElementById('register-form-full').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('register-username').value.trim();
+            const email = document.getElementById('register-email').value.trim();
+            const password = document.getElementById('register-password').value;
+            const btn = document.getElementById('register-submit-btn');
+
+            const usernameRegex = /^[a-zA-Z0-9_]{4,20}$/;
+            if (!usernameRegex.test(username)) {
+                Swal.fire({ icon: 'warning', title: 'Usuario Inválido', text: 'El usuario debe tener entre 4 y 20 caracteres alfanuméricos.', background: '#0f1f35', color: '#f0f6ff', confirmButtonColor: '#4f8ef7' });
+                return;
+            }
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                Swal.fire({ icon: 'warning', title: 'Email Inválido', text: 'Por favor, ingresa un correo electrónico válido.', background: '#0f1f35', color: '#f0f6ff', confirmButtonColor: '#4f8ef7' });
+                return;
+            }
+            if (password.length < 6 || !/\d/.test(password) || !/[a-zA-Z]/.test(password)) {
+                Swal.fire({ icon: 'warning', title: 'Contraseña Débil', text: 'La contraseña debe tener al menos 6 caracteres, incluyendo una letra y un número.', background: '#0f1f35', color: '#f0f6ff', confirmButtonColor: '#4f8ef7' });
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creando...';
+
+            try {
+                await auth.registrar(username, password, email);
+                Swal.fire({
+                    title: '¡Cuenta Creada!',
+                    text: 'Bienvenido a CertiWebs.',
+                    icon: 'success',
+                    timer: 1500,
+                    showConfirmButton: false,
+                    background: '#0f1f35',
+                    color: '#f0f6ff',
+                    willClose: () => { window.location.href = 'dashboard.html'; }
+                });
+            } catch (error) {
+                Swal.fire({ icon: 'error', title: 'Error en el Registro', text: error.message, background: '#0f1f35', color: '#f0f6ff', confirmButtonColor: '#4f8ef7' });
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-user-plus"></i> Registrarse';
+            }
+        });
+
+        // Modo registro por URL
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('mode') === 'register') toggleForms();
+    </script>
+</body>
+
+</html>

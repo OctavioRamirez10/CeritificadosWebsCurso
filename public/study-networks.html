@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Estudio Avanzada: Redes - CertiWebs</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        body { background-color: var(--bg-base); color: var(--text-main); overflow-x: hidden; display: flex; flex-direction: column; min-height: 100vh; }
+        .top-nav { padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--glass-border); position: sticky; top: 0; z-index: 100; }
+        .top-nav .logo { font-size: 1.8rem; font-weight: 800; color: white; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        .progress-sticky { position: sticky; top: 80px; z-index: 99; background: var(--bg-surface); height: 4px; width: 100%; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, var(--accent-purple)); width: 0%; transition: width 0.3s; }
+        .study-container { max-width: 1200px; margin: 4rem auto; padding: 0 2rem; display: grid; grid-template-columns: 280px 1fr; gap: 3rem; align-items: start; }
+        .study-header { grid-column: 1 / -1; margin-bottom: 2rem; text-align: center; }
+        .study-header h1 { font-size: 3rem; font-weight: 800; color: white; margin-bottom: 1rem; }
+        .study-header h1 span { color: #3b82f6; }
+        .study-header p { color: var(--text-muted); font-size: 1.2rem; max-width: 800px; margin: 0 auto; }
+        .study-sidebar { background: var(--bg-surface); border: 1px solid var(--glass-border); border-radius: 20px; padding: 2rem; position: sticky; top: 120px; max-height: calc(100vh - 150px); overflow-y: auto; }
+        .study-sidebar h3 { color: white; margin-bottom: 1.5rem; font-size: 1.2rem; }
+        .sidebar-nav { list-style: none; padding: 0; margin: 0; }
+        .sidebar-nav a { display: flex; align-items: center; gap: 10px; padding: 0.8rem 1rem; color: var(--text-muted); text-decoration: none; border-radius: 12px; margin-bottom: 0.5rem; transition: all 0.2s; font-weight: 500; }
+        .sidebar-nav a:hover, .sidebar-nav a.active { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+        .study-section { background: var(--bg-surface); border: 1px solid var(--glass-border); border-radius: 24px; padding: 3rem; margin-bottom: 3rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .study-section h2 { color: white; font-size: 1.8rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 15px; border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem; }
+        .study-section h3 { color: #3b82f6; font-size: 1.3rem; margin: 2rem 0 1rem 0; }
+        .study-section p { color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.7; font-size: 1.05rem; }
+        .study-section ul, .study-section ol { color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.7; padding-left: 2rem; }
+        .study-section li { margin-bottom: 0.5rem; }
+        .topic-item { display: flex; align-items: flex-start; gap: 15px; padding: 1.2rem; border-radius: 12px; background: rgba(255,255,255,0.03); margin-bottom: 0.8rem; cursor: pointer; border: 1px solid var(--glass-border); transition: all 0.2s; }
+        .topic-item:hover { background: rgba(255,255,255,0.08); }
+        .topic-item.completed { background: rgba(59, 130, 246, 0.1); border-color: rgba(59, 130, 246, 0.3); }
+        .topic-item input[type="checkbox"] { margin-top: 5px; width: 18px; height: 18px; cursor: pointer; }
+        .topic-item span { flex: 1; line-height: 1.5; color: #e2e8f0; }
+        .topic-item strong { color: white; }
+        .info-box { background: rgba(16, 185, 129, 0.1); border-left: 4px solid #10b981; padding: 1.5rem; border-radius: 0 12px 12px 0; margin: 2rem 0; }
+        .info-box h4 { color: #10b981; margin-bottom: 0.5rem; font-size: 1.1rem; }
+        .info-box p { margin: 0; color: #e2e8f0; font-size: 0.95rem; }
+        
+        /* Custom Scrollbar for sidebar */
+        .study-sidebar::-webkit-scrollbar { width: 6px; }
+        .study-sidebar::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 10px; }
+        .study-sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+        
+        @media (max-width: 900px) { .study-container { grid-template-columns: 1fr; } .study-sidebar { position: static; max-height: none; } }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <a href="studies.html" class="logo">
+            <i class="fas fa-graduation-cap" style="color: var(--primary);"></i> CertiWebs
+        </a>
+        <a href="studies.html" class="btn-outline-premium"><i class="fas fa-book"></i> Volver a Guías</a>
+    </nav>
+
+    <div class="progress-sticky"><div class="progress-fill" id="reading-progress"></div></div>
+
+    <div class="study-container">
+        <div class="study-header">
+            <h1>Redes Informáticas: <span>La Guía Definitiva</span></h1>
+            <p>Conoce los fundamentos de conectividad global. Desde las redes locales hasta la vasta arquitectura de Internet, direcciones IP y protocolos de transferencia.</p>
+        </div>
+
+        <aside class="study-sidebar">
+            <h3>Índice del Curso</h3>
+            <ul class="sidebar-nav">
+                <li><a href="#intro" class="active"><i class="fas fa-network-wired"></i> 1. Fundamentos y Tipos</a></li>
+                <li><a href="#hardware"><i class="fas fa-server"></i> 2. Dispositivos de Red</a></li>
+                <li><a href="#osi"><i class="fas fa-layer-group"></i> 3. Modelo OSI y TCP/IP</a></li>
+                <li><a href="#protocolos"><i class="fas fa-exchange-alt"></i> 4. Protocolos Web (HTTP)</a></li>
+                <li><a href="#ip"><i class="fas fa-globe"></i> 5. Direccionamiento IP</a></li>
+                <li><a href="#dhcp_dns"><i class="fas fa-project-diagram"></i> 6. DNS y DHCP</a></li>
+                <li><a href="#resources"><i class="fas fa-video"></i> 7. Recursos Audiovisuales</a></li>
+            </ul>
+            <a href="exam.html?exam=redes" class="btn-premium" style="width: 100%; margin-top: 2rem; background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);">Rendir Examen Redes</a>
+        </aside>
+
+        <div class="study-main-content">
+            <!-- SECCIÓN 1 -->
+            <section id="intro" class="study-section">
+                <h2><i class="fas fa-network-wired" style="color: #3b82f6;"></i> 1. Fundamentos y Tipos de Redes</h2>
+                <p>
+                    Una red informática es un conjunto de dispositivos conectados entre sí que comparten recursos (como impresoras o almacenamiento) y se comunican enviando paquetes de datos. Se clasifican principalmente según su tamaño geográfico.
+                </p>
+                <div class="topic-list">
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>LAN:</strong> Significa <em>Local Area Network</em> (Red de Área Local). Es una red que abarca un área pequeña. La red Wi-Fi de tu casa o las computadoras cableadas en una oficina pequeña forman una LAN.</span>
+                    </div>
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>WAN:</strong> Significa <em>Wide Area Network</em> (Red de Área Amplia). Conecta múltiples redes LAN a través de distancias inmensas (ciudades, países). <strong>Internet</strong> es la red WAN más grande del mundo.</span>
+                    </div>
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>WLAN y MAN:</strong> <em>Wireless LAN</em> (como tu Wi-Fi) y <em>Metropolitan Area Network</em> (redes de nivel ciudad, como las de fibra óptica urbana).</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 2 -->
+            <section id="hardware" class="study-section">
+                <h2><i class="fas fa-server" style="color: var(--accent-purple);"></i> 2. Dispositivos de Conexión</h2>
+                <p>
+                    Para que la información viaje desde tu PC hasta un servidor en Japón, los datos deben atravesar equipos físicos especializados encargados de dirigir el tráfico.
+                </p>
+                <div class="topic-list">
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>El Router (Enrutador):</strong> Es el dispositivo "inteligente" más importante en telecomunicaciones. Su función crítica es <em>conectar redes diferentes entre sí</em>. Por ejemplo, conecta tu red LAN doméstica con la inmensa red WAN de tu proveedor de Internet, decidiendo la mejor ruta para los paquetes.</span>
+                    </div>
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>El Switch (Conmutador):</strong> A diferencia del router, el switch trabaja dentro de una <em>misma</em> red LAN. Aprende qué dispositivo está en qué puerto y envía los datos directamente al destinatario (usando direcciones MAC), sin inundar la red.</span>
+                    </div>
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>El Hub (Concentrador):</strong> Es tecnología antigua. A diferencia del switch, cuando recibe datos, los replica a ciegas por *todos* los puertos, causando mucha saturación y lentitud.</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 3 -->
+            <section id="osi" class="study-section">
+                <h2><i class="fas fa-layer-group" style="color: #f59e0b;"></i> 3. El Modelo OSI y TCP/IP</h2>
+                <p>
+                    Para que equipos de diferentes marcas (Apple, Microsoft, Cisco) puedan hablar, existen modelos teóricos de estándares. El más famoso es el Modelo OSI (7 capas), pero el que usamos en la vida real es el Modelo TCP/IP.
+                </p>
+                <div class="topic-list">
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Protocolo TCP:</strong> Significa <em>Transmission Control Protocol</em> (Protocolo de Control de Transmisión). Es el responsable de trocear los archivos grandes en pequeños "paquetes", enumerarlos, enviarlos y asegurarse de que todos lleguen a su destino (y reenviarlos si alguno se pierde). Es confiable pero un poco más lento.</span>
+                    </div>
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Protocolo UDP:</strong> A diferencia de TCP, UDP envía los paquetes a toda velocidad sin verificar si llegaron. Se usa en videollamadas y juegos online donde la velocidad importa más que perder un píxel en la pantalla.</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 4 -->
+            <section id="protocolos" class="study-section">
+                <h2><i class="fas fa-exchange-alt" style="color: #10b981;"></i> 4. Protocolos Web y Puertos</h2>
+                <p>
+                    En el mundo de los servidores, para distinguir qué tipo de comunicación está ocurriendo (una página web, un correo, un archivo), se utilizan "Puertos", que son puertas lógicas numeradas.
+                </p>
+                <div class="topic-list">
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>HTTP y HTTPS:</strong> Protocolos de transferencia de páginas web. Históricamente, HTTP estándar sin cifrar siempre utiliza el <strong>puerto 80</strong> por defecto. Hoy en día usamos HTTPS (seguro y cifrado) que utiliza el puerto 443.</span>
+                    </div>
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>FTP:</strong> File Transfer Protocol. Usado para subir archivos a servidores. Usa el puerto 21.</span>
+                    </div>
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>SSH:</strong> Secure Shell. Se usa para administrar servidores de forma remota de manera cifrada por consola. Usa el puerto 22.</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 5 -->
+            <section id="ip" class="study-section">
+                <h2><i class="fas fa-globe" style="color: #e34f26;"></i> 5. Direccionamiento IP</h2>
+                <p>
+                    Imagina que Internet es un sistema de correo mundial. Necesitas una dirección postal exacta para que el cartero encuentre tu casa.
+                </p>
+                <div class="topic-list">
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Dirección IP:</strong> Es, de forma literal, <em>Un identificador de red</em>. Consiste en 4 bloques numéricos en IPv4 (ejemplo: 192.168.1.15). Nadie en la misma red local puede tener la misma IP al mismo tiempo.</span>
+                    </div>
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Clases de IP y Máscara de Red:</strong> Para separar qué parte de la IP identifica a la "calle" (Red) y qué parte identifica a la "casa" (Host), se usa la Máscara de Red. Las redes de Clase C (las domésticas) por defecto usan la máscara <strong>255.255.255.0</strong>, lo que permite hasta 254 dispositivos en una casa.</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 6 -->
+            <section id="dhcp_dns" class="study-section">
+                <h2><i class="fas fa-project-diagram" style="color: #6366f1;"></i> 6. La Magia Invisible: DHCP y DNS</h2>
+                <p>
+                    No tenemos que escribir números extraños para entrar a Google, ni configurar IPs manualmente al conectar nuestro celular al Wi-Fi. Esto es gracias a dos servicios que trabajan en silencio.
+                </p>
+                <div class="topic-list">
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>DHCP:</strong> <em>Dynamic Host Configuration Protocol</em>. Es el protocolo que <em>asigna automáticamente direcciones IP</em>, máscaras de red y otros parámetros a cualquier dispositivo nuevo que se conecta a la red. Tu router doméstico tiene un pequeño servidor DHCP adentro.</span>
+                    </div>
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>DNS:</strong> <em>Domain Name System</em>. Es la "agenda telefónica" de Internet. En lugar de escribir 142.250.190.46 en el navegador, escribes "google.com" y el DNS lo traduce a la IP correspondiente para que tu máquina sepa a dónde conectarse.</span>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h4>🎓 Resumen de Puntos Clave para Examen</h4>
+                    <p>TCP significa Transmission Control Protocol. HTTP usa el puerto 80. Una IP es un identificador de red. DHCP asigna IPs de forma automática. Un router conecta redes distintas. LAN es Local Area Network. La máscara por defecto de la Clase C es 255.255.255.0.</p>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 7: Recursos Adicionales -->
+            <section id="resources" class="study-section">
+                <h2><i class="fas fa-video" style="color: #a855f7;"></i> 7. Recursos Audiovisuales</h2>
+                <p>Complementa tu estudio con este material en video y enlaces a foros y documentación oficial de redes.</p>
+                <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid var(--glass-border); box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                    <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" src="https://www.youtube.com/embed/gTj-yFw8244?rel=0" title="Curso de Redes Informáticas (Fazt)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="topic-list" style="margin-top: 2rem;">
+                    <a href="https://www.cisco.com/c/es_mx/solutions/small-business/resource-center/networking/networking-basics.html" target="_blank" class="topic-item" style="text-decoration: none; align-items: center;">
+                        <i class="fas fa-external-link-alt" style="color: #3b82f6; font-size: 1.2rem; min-width: 24px; text-align: center;"></i>
+                        <span><strong>Cisco: Fundamentos de Redes:</strong> Documentación teórica oficial de los líderes mundiales en infraestructura.</span>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        function toggleTopic(element) {
+            const checkbox = element.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+            element.classList.toggle('completed', checkbox.checked);
+            updateProgress();
+        }
+        function updateProgress() {
+            const total = document.querySelectorAll('.topic-item').length;
+            const completed = document.querySelectorAll('.topic-item input:checked').length;
+            document.getElementById('reading-progress').style.width = Math.round((completed / total) * 100) + '%';
+        }
+        
+        // Highlight active section in sidebar on scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('.study-section');
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+            document.querySelectorAll('.sidebar-nav a').forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href').substring(1) === current) {
+                    a.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

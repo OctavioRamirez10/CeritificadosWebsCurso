@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificar Certificado - CertiWebs</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        .verify-page {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .glow-bg {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px; height: 800px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, transparent 60%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .verify-container {
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            padding: 4rem 3rem;
+        }
+
+        .verify-header h1 {
+            color: white;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+        }
+
+        .verify-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .btn-verify {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent-success) 0%, #059669 100%);
+            color: white;
+            border: none;
+            padding: 1.2rem;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+            transition: all 0.3s;
+        }
+
+        .btn-verify:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(16, 185, 129, 0.4);
+        }
+
+        #result-container {
+            margin-top: 3rem;
+            display: none;
+            animation: slideUp 0.4s ease-out;
+            text-align: left;
+        }
+
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .cert-card {
+            background: rgba(16, 185, 129, 0.05);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 2rem;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cert-card::before {
+            content: "\f058";
+            font-family: "Font Awesome 5 Free";
+            font-weight: 900;
+            position: absolute;
+            top: -20px; right: -20px;
+            font-size: 8rem;
+            color: rgba(16, 185, 129, 0.05);
+            pointer-events: none;
+        }
+
+        .cert-card h3 {
+            color: var(--accent-success);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+        }
+
+        .cert-info p {
+            margin-bottom: 0.8rem;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .cert-info strong {
+            color: white;
+            display: inline-block;
+            width: 150px;
+        }
+
+        .error-card {
+            background: rgba(239, 68, 68, 0.05);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 2rem;
+            border-radius: 16px;
+            color: var(--accent-error);
+            text-align: center;
+        }
+
+        .error-card h4 { font-size: 1.3rem; margin-bottom: 0.5rem; color: white; }
+
+        /* Auth Nav para la vista pública */
+        .top-nav {
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+        .top-nav .logo { font-size: 1.8rem; font-weight: 800; color: white; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+    </style>
+</head>
+<body>
+
+    <nav class="top-nav">
+        <a href="home.html" class="logo">
+            <i class="fas fa-graduation-cap" style="color: var(--primary);"></i> CertiWebs
+        </a>
+        <a href="home.html" class="btn-outline-premium"><i class="fas fa-arrow-left"></i> Volver</a>
+    </nav>
+
+    <main class="verify-page">
+        <div class="glow-bg"></div>
+        <div class="verify-container glass-panel">
+            <div class="verify-header">
+                <div style="width: 80px; height: 80px; background: rgba(16,185,129,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem auto;">
+                    <i class="fas fa-shield-check" style="font-size: 2.5rem; color: var(--accent-success);"></i>
+                </div>
+                <h1>Verificación Oficial</h1>
+                <p>Valida la autenticidad de un certificado emitido por CertiWebs ingresando su código único.</p>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="cert-code" class="input-premium" placeholder="Ej: CERT-JS-171409..." autocomplete="off">
+                <button class="btn-verify" onclick="verificarCertificado()">Verificar Autenticidad</button>
+            </div>
+
+            <div id="result-container"></div>
+        </div>
+    </main>
+
+    <script>
+        async function verificarCertificado() {
+            const inputField = document.getElementById('cert-code');
+            let codigo = inputField.value.trim();
+            const resultContainer = document.getElementById('result-container');
+            
+            // Validación robusta: evitar inyecciones XSS básicas o espacios en blanco
+            codigo = codigo.replace(/[^a-zA-Z0-9-]/g, '');
+            inputField.value = codigo;
+
+            if (!codigo) {
+                resultContainer.style.display = 'block';
+                resultContainer.innerHTML = `
+                    <div class="error-card">
+                        <i class="fas fa-exclamation-circle" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                        <h4>Campo vacío</h4>
+                        <p style="color: var(--text-muted);">Por favor, ingresa un código de verificación.</p>
+                    </div>`;
+                return;
+            }
+
+            resultContainer.style.display = 'block';
+            resultContainer.innerHTML = '<div style="text-align: center; color: var(--primary); font-size: 1.2rem;"><i class="fas fa-circle-notch fa-spin"></i> Verificando base de datos...</div>';
+
+            try {
+                const response = await fetch(`/api/verificar/${codigo}`);
+                const data = await response.json();
+
+                if (response.ok) {
+                    const fecha = new Date(data.fecha_emision).toLocaleDateString('es-ES', {
+                        year: 'numeric', month: 'long', day: 'numeric'
+                    });
+
+                    resultContainer.innerHTML = `
+                        <div class="cert-card">
+                            <h3><i class="fas fa-check-circle"></i> Certificado Válido</h3>
+                            <div class="cert-info">
+                                <p><strong>Titular:</strong> ${data.username}</p>
+                                <p><strong>Certificación:</strong> ${data.examen_id.toUpperCase()}</p>
+                                <p><strong>Fecha de Emisión:</strong> ${fecha}</p>
+                                <p><strong>Código Hash:</strong> <code style="background: rgba(0,0,0,0.3); padding: 0.2rem 0.5rem; border-radius: 4px; color: var(--primary);">${data.codigo_verificacion}</code></p>
+                            </div>
+                            <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.85rem; color: var(--text-muted); display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-lock" style="color: var(--accent-success);"></i> Validado por CertiWebs Security Core
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    resultContainer.innerHTML = `
+                        <div class="error-card">
+                            <i class="fas fa-times-circle" style="font-size: 2.5rem; margin-bottom: 1rem;"></i>
+                            <h4>Código Inválido</h4>
+                            <p style="color: var(--text-muted);">${data.error || 'Este código no existe en nuestra base de datos. El certificado podría ser falso.'}</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                resultContainer.innerHTML = `
+                    <div class="error-card">
+                        <i class="fas fa-wifi" style="font-size: 2.5rem; margin-bottom: 1rem;"></i>
+                        <h4>Error de conexión</h4>
+                        <p style="color: var(--text-muted);">No pudimos contactar a los servidores de validación. Intenta más tarde.</p>
+                    </div>
+                `;
+            }
+        }
+
+        document.getElementById('cert-code').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') verificarCertificado();
+        });
+    </script>
+</body>
+</html>

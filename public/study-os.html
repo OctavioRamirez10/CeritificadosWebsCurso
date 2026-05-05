@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Estudio Avanzada: Sistemas Operativos - CertiWebs</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        body { background-color: var(--bg-base); color: var(--text-main); overflow-x: hidden; display: flex; flex-direction: column; min-height: 100vh; }
+        .top-nav { padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--glass-border); position: sticky; top: 0; z-index: 100; }
+        .top-nav .logo { font-size: 1.8rem; font-weight: 800; color: white; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        .progress-sticky { position: sticky; top: 80px; z-index: 99; background: var(--bg-surface); height: 4px; width: 100%; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent-purple)); width: 0%; transition: width 0.3s; }
+        .study-container { max-width: 1200px; margin: 4rem auto; padding: 0 2rem; display: grid; grid-template-columns: 280px 1fr; gap: 3rem; align-items: start; }
+        .study-header { grid-column: 1 / -1; margin-bottom: 2rem; text-align: center; }
+        .study-header h1 { font-size: 3rem; font-weight: 800; color: white; margin-bottom: 1rem; }
+        .study-header h1 span { color: #10b981; }
+        .study-header p { color: var(--text-muted); font-size: 1.2rem; max-width: 800px; margin: 0 auto; }
+        .study-sidebar { background: var(--bg-surface); border: 1px solid var(--glass-border); border-radius: 20px; padding: 2rem; position: sticky; top: 120px; max-height: calc(100vh - 150px); overflow-y: auto; }
+        .study-sidebar h3 { color: white; margin-bottom: 1.5rem; font-size: 1.2rem; }
+        .sidebar-nav { list-style: none; padding: 0; margin: 0; }
+        .sidebar-nav a { display: flex; align-items: center; gap: 10px; padding: 0.8rem 1rem; color: var(--text-muted); text-decoration: none; border-radius: 12px; margin-bottom: 0.5rem; transition: all 0.2s; font-weight: 500; }
+        .sidebar-nav a:hover, .sidebar-nav a.active { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+        .study-section { background: var(--bg-surface); border: 1px solid var(--glass-border); border-radius: 24px; padding: 3rem; margin-bottom: 3rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .study-section h2 { color: white; font-size: 1.8rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 15px; border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem; }
+        .study-section h3 { color: #10b981; font-size: 1.3rem; margin: 2rem 0 1rem 0; }
+        .study-section p { color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.7; font-size: 1.05rem; }
+        .study-section ul, .study-section ol { color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.7; padding-left: 2rem; }
+        .study-section li { margin-bottom: 0.5rem; }
+        .topic-item { display: flex; align-items: flex-start; gap: 15px; padding: 1.2rem; border-radius: 12px; background: rgba(255,255,255,0.03); margin-bottom: 0.8rem; cursor: pointer; border: 1px solid var(--glass-border); transition: all 0.2s; }
+        .topic-item:hover { background: rgba(255,255,255,0.08); }
+        .topic-item.completed { background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.3); }
+        .topic-item input[type="checkbox"] { margin-top: 5px; width: 18px; height: 18px; cursor: pointer; }
+        .topic-item span { flex: 1; line-height: 1.5; color: #e2e8f0; }
+        .topic-item strong { color: white; }
+        .code-container { margin: 2rem 0; border-radius: 12px; overflow: hidden; background: #1e1e1e; border: 1px solid var(--glass-border); }
+        .code-header { background: #2d2d2d; padding: 0.8rem 1.5rem; display: flex; justify-content: space-between; align-items: center; color: #ccc; font-size: 0.9rem; }
+        .btn-copy { background: transparent; border: 1px solid #555; color: #ccc; padding: 4px 10px; border-radius: 6px; cursor: pointer; transition: all 0.2s; }
+        .btn-copy:hover { background: #444; color: white; }
+        .code-example { margin: 0; padding: 1.5rem; color: #d4d4d4; font-family: 'Consolas', monospace; font-size: 0.95rem; line-height: 1.6; overflow-x: auto; }
+        .info-box { background: rgba(59, 130, 246, 0.1); border-left: 4px solid #3b82f6; padding: 1.5rem; border-radius: 0 12px 12px 0; margin: 2rem 0; }
+        .info-box h4 { color: #3b82f6; margin-bottom: 0.5rem; font-size: 1.1rem; }
+        .info-box p { margin: 0; color: #e2e8f0; font-size: 0.95rem; }
+        
+        /* Custom Scrollbar for sidebar */
+        .study-sidebar::-webkit-scrollbar { width: 6px; }
+        .study-sidebar::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 10px; }
+        .study-sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+        
+        @media (max-width: 900px) { .study-container { grid-template-columns: 1fr; } .study-sidebar { position: static; max-height: none; } }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <a href="studies.html" class="logo">
+            <i class="fas fa-graduation-cap" style="color: var(--primary);"></i> CertiWebs
+        </a>
+        <a href="studies.html" class="btn-outline-premium"><i class="fas fa-book"></i> Volver a Guías</a>
+    </nav>
+
+    <div class="progress-sticky"><div class="progress-fill" id="reading-progress"></div></div>
+
+    <div class="study-container">
+        <div class="study-header">
+            <h1>Sistemas Operativos: <span>La Guía Definitiva</span></h1>
+            <p>Desde el arranque del hardware hasta la ejecución de aplicaciones. Domina la arquitectura de computadoras, procesos, memoria y la terminal de Linux.</p>
+        </div>
+
+        <aside class="study-sidebar">
+            <h3>Índice del Curso</h3>
+            <ul class="sidebar-nav">
+                <li><a href="#intro" class="active"><i class="fas fa-laptop"></i> 1. Introducción al SO</a></li>
+                <li><a href="#arquitectura"><i class="fas fa-sitemap"></i> 2. Arquitectura y Kernel</a></li>
+                <li><a href="#procesos"><i class="fas fa-cogs"></i> 3. Gestión de Procesos</a></li>
+                <li><a href="#memoria"><i class="fas fa-memory"></i> 4. Memoria y Almacenamiento</a></li>
+                <li><a href="#linux"><i class="fab fa-linux"></i> 5. El Mundo de Linux</a></li>
+                <li><a href="#comandos"><i class="fas fa-terminal"></i> 6. Comandos Esenciales</a></li>
+                <li><a href="#resources"><i class="fas fa-video"></i> 7. Recursos Audiovisuales</a></li>
+            </ul>
+            <a href="exam.html?exam=so" class="btn-premium" style="width: 100%; margin-top: 2rem; background: linear-gradient(135deg, #10b981 0%, #059669 100%);">Rendir Examen SO</a>
+        </aside>
+
+        <div class="study-main-content">
+            <!-- SECCIÓN 1 -->
+            <section id="intro" class="study-section">
+                <h2><i class="fas fa-laptop" style="color: #10b981;"></i> 1. ¿Qué es un Sistema Operativo?</h2>
+                <p>
+                    Un <strong>Sistema Operativo (SO)</strong> se define estrictamente como <em>"Un software de sistema"</em>. Es el programa subyacente más importante de cualquier computadora, teléfono inteligente, consola de videojuegos o servidor. Su función es actuar como un intermediario o traductor entre el usuario (y las aplicaciones que este usa) y el hardware físico de la máquina (CPU, RAM, Discos duros).
+                </p>
+                <div class="info-box">
+                    <h4>💡 Examen Flash</h4>
+                    <p>En el examen te preguntarán qué NO es un sistema operativo. Recuerda que Windows, Linux, macOS, Android e iOS son sistemas operativos. Sin embargo, tecnologías como <strong>HTML</strong>, CSS, JavaScript o Word <strong>NO son sistemas operativos</strong>; son lenguajes o aplicaciones.</p>
+                </div>
+                <h3>Funciones Principales</h3>
+                <ul>
+                    <li><strong>Gestión de recursos:</strong> Asigna memoria y tiempo de procesador a cada programa.</li>
+                    <li><strong>Interfaz de usuario:</strong> Proporciona un entorno (gráfico o de línea de comandos) para interactuar con la máquina.</li>
+                    <li><strong>Seguridad y acceso:</strong> Protege los datos y asegura que un programa no interfiera con otro.</li>
+                    <li><strong>Control de dispositivos:</strong> Habla con el teclado, ratón, pantalla y discos mediante controladores (drivers).</li>
+                </ul>
+            </section>
+
+            <!-- SECCIÓN 2 -->
+            <section id="arquitectura" class="study-section">
+                <h2><i class="fas fa-sitemap" style="color: #3b82f6;"></i> 2. Arquitectura y el Kernel</h2>
+                <p>
+                    Para entender cómo funciona un SO, debemos imaginarlo como una cebolla con varias capas. El usuario y las aplicaciones están en la capa más externa, y el hardware está en el centro. La capa que envuelve y protege directamente al hardware es el <strong>Kernel</strong>.
+                </p>
+                <div class="topic-list">
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>El Kernel (Núcleo):</strong> Es absolutamente la pieza central del rompecabezas. Se define como <em>el núcleo del sistema operativo</em>. Es el código que se carga primero en la memoria al encender la PC y tiene control total sobre todo el sistema. Maneja la memoria, los procesos de la CPU y la comunicación segura con el hardware.</span>
+                    </div>
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>El Shell (Intérprete de comandos):</strong> Es la capa exterior del sistema operativo que permite al usuario interactuar con el Kernel. Cuando abres la terminal, estás usando un Shell.</span>
+                    </div>
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Espacio de Usuario vs Espacio de Kernel:</strong> Para evitar que un programa con errores cuelgue toda la computadora, los SO modernos separan la memoria. Los programas normales corren en el "User Space", y si fallan, solo se cierra el programa. El código crítico corre en el "Kernel Space".</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 3 -->
+            <section id="procesos" class="study-section">
+                <h2><i class="fas fa-cogs" style="color: var(--accent-purple);"></i> 3. Gestión de Procesos</h2>
+                <p>
+                    El procesador (CPU) solo puede hacer unas pocas cosas a la vez, pero tú puedes tener Chrome, Spotify y Word abiertos simultáneamente. El SO logra esta "magia" alternando rapidísimamente el tiempo de CPU entre todos ellos.
+                </p>
+                <div class="topic-list">
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Proceso:</strong> En el contexto de los sistemas operativos, un proceso se define formalmente como <em>Un programa en ejecución</em>. Un programa guardado en el disco duro es un ente pasivo. Cuando le haces doble clic, el SO lo carga en la RAM y se convierte en un "proceso" activo.</span>
+                    </div>
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Hilo (Thread):</strong> Es la unidad más pequeña de procesamiento. Varios hilos comparten la memoria y los recursos de un mismo proceso principal. Por ejemplo, en un navegador, un hilo carga la imagen, otro descarga el archivo y otro renderiza el texto, todos dentro del proceso del navegador.</span>
+                    </div>
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Multitarea (Multitasking):</strong> Es la capacidad del SO de ejecutar múltiples procesos "aparentemente" al mismo tiempo mediante la programación (Scheduling).</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 4 -->
+            <section id="memoria" class="study-section">
+                <h2><i class="fas fa-memory" style="color: #f59e0b;"></i> 4. Memoria y Almacenamiento</h2>
+                <p>
+                    El SO es el gerente del "inmobiliario" de tu computadora. Decide qué programa obtiene cuánta memoria y asegura que no se pisen entre ellos.
+                </p>
+                <ul>
+                    <li><strong>Memoria RAM (Volátil):</strong> Es el área de trabajo rápida del SO. Aquí residen todos los procesos en ejecución. Si se apaga la PC, la RAM se borra.</li>
+                    <li><strong>Memoria Virtual (Paginación/Swap):</strong> Cuando te quedas sin RAM, el SO usa una parte de tu disco duro como si fuera RAM adicional. Es mucho más lento, pero evita que la computadora se congele.</li>
+                    <li><strong>Sistemas de Archivos (File Systems):</strong> Es cómo el SO organiza los datos en tu disco duro para encontrarlos después. Windows usa NTFS o FAT32; macOS usa APFS; y Linux típicamente usa ext4.</li>
+                </ul>
+            </section>
+
+            <!-- SECCIÓN 5 -->
+            <section id="linux" class="study-section">
+                <h2><i class="fab fa-linux" style="color: #10b981;"></i> 5. El Mundo de Linux</h2>
+                <p>
+                    En el ámbito profesional y de servidores, <strong>Linux</strong> es el rey indiscutible. Fue creado por Linus Torvalds en 1991.
+                </p>
+                <div class="topic-list">
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Código Abierto (Open Source):</strong> Lo que hace único a Linux es que su código fuente es público, gratuito y modificable por cualquiera. Es el <em>sistema operativo de código abierto</em> más famoso del mundo.</span>
+                    </div>
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Distribuciones (Distros):</strong> Como el Kernel es libre, muchas organizaciones le añaden su propio software y entorno gráfico, creando "Sabores" de Linux. Ejemplos famosos: Ubuntu, Debian, CentOS, Arch Linux.</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 6 -->
+            <section id="comandos" class="study-section">
+                <h2><i class="fas fa-terminal" style="color: #cbd5e1;"></i> 6. Comandos Esenciales (Terminal Linux)</h2>
+                <p>
+                    Manejar la interfaz de línea de comandos (CLI) es una habilidad obligatoria para cualquier profesional de IT. Aquí están los comandos que necesitas dominar.
+                </p>
+                
+                <div class="topic-list">
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Listar archivos:</strong> El comando para mostrar los archivos en un directorio es <strong>ls</strong>. Si escribes <code>ls -la</code> verás los archivos ocultos y los permisos.</span>
+                    </div>
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Crear directorios:</strong> Para crear una nueva carpeta, se utiliza el comando <strong>mkdir</strong> (make directory). Por ejemplo: <code>mkdir fotos</code>.</span>
+                    </div>
+                    <div class="topic-item" onclick="toggleTopic(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateProgress()">
+                        <span><strong>Navegar:</strong> Para moverte de una carpeta a otra usas <strong>cd</strong> (change directory). Para saber en qué ruta exacta estás parado, usas <strong>pwd</strong> (print working directory).</span>
+                    </div>
+                </div>
+
+                <div class="code-container">
+                    <div class="code-header"><span>bash</span><button class="btn-copy" onclick="copyCode(this)">Copiar</button></div>
+                    <pre class="code-example"><code># 1. ¿Dónde estoy?
+pwd
+# Salida esperada: /home/usuario/documentos
+
+# 2. Listar archivos y carpetas
+ls
+ls -la # Formato detallado (long) y mostrando ocultos (all)
+
+# 3. Crear una nueva carpeta
+mkdir proyectos_2026
+
+# 4. Entrar a esa carpeta
+cd proyectos_2026
+
+# 5. Volver una carpeta hacia atrás
+cd ..
+
+# 6. Crear un archivo vacío
+touch reporte.txt
+
+# 7. Borrar un archivo
+rm reporte.txt</code></pre>
+                </div>
+                
+                <div class="info-box">
+                    <h4>🎓 Resumen para el Examen</h4>
+                    <p>Asegúrate de recordar que un SO es "software de sistema", que HTML no es un SO, que un proceso es "un programa en ejecución", que el Kernel es "el núcleo", que Linux es de "código abierto", que para listar usas "ls" y para crear carpetas "mkdir".</p>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 7: Recursos Adicionales -->
+            <section id="resources" class="study-section">
+                <h2><i class="fas fa-video" style="color: #a855f7;"></i> 7. Recursos Audiovisuales</h2>
+                <p>Complementa tu estudio con este material en video y documentación para adentrarte en el mundo de los Sistemas Operativos y Linux.</p>
+                <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid var(--glass-border); box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                    <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" src="https://www.youtube.com/embed/J2zASePAOpM?rel=0" title="Curso de Linux (freeCodeCamp Español)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="topic-list" style="margin-top: 2rem;">
+                    <a href="https://ubuntu.com/tutorials/command-line-for-beginners" target="_blank" class="topic-item" style="text-decoration: none; align-items: center;">
+                        <i class="fas fa-external-link-alt" style="color: #10b981; font-size: 1.2rem; min-width: 24px; text-align: center;"></i>
+                        <span><strong>Ubuntu: Command Line for Beginners:</strong> Tutorial oficial básico para empezar con la terminal de Linux.</span>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        function toggleTopic(element) {
+            const checkbox = element.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+            element.classList.toggle('completed', checkbox.checked);
+            updateProgress();
+        }
+        function updateProgress() {
+            const total = document.querySelectorAll('.topic-item').length;
+            const completed = document.querySelectorAll('.topic-item input:checked').length;
+            document.getElementById('reading-progress').style.width = Math.round((completed / total) * 100) + '%';
+        }
+        async function copyCode(button) {
+            const code = button.closest('.code-container').querySelector('code').innerText;
+            await navigator.clipboard.writeText(code);
+            button.innerText = '¡Copiado!';
+            setTimeout(() => button.innerText = 'Copiar', 2000);
+        }
+        
+        // Highlight active section in sidebar on scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('.study-section');
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+            document.querySelectorAll('.sidebar-nav a').forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href').substring(1) === current) {
+                    a.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards - CertiWebs</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        body { background-color: var(--bg-base); color: var(--text-main); display: flex; min-height: 100vh; margin: 0; font-family: 'Inter', sans-serif; }
+        
+        .dashboard-layout { display: flex; width: 100%; }
+        .sidebar { width: 260px; background: var(--bg-surface); border-right: 1px solid var(--glass-border); padding: 2rem 1.5rem; display: flex; flex-direction: column; height: 100vh; position: sticky; top: 0; }
+        .sidebar-logo { font-size: 1.5rem; font-weight: 800; color: white; display: flex; align-items: center; gap: 10px; text-decoration: none; margin-bottom: 3rem; }
+        .sidebar-nav { list-style: none; padding: 0; flex: 1; }
+        .sidebar-nav li { margin-bottom: 0.8rem; }
+        .sidebar-nav a { display: flex; align-items: center; gap: 12px; color: var(--text-muted); text-decoration: none; padding: 0.8rem 1rem; border-radius: 12px; transition: all 0.3s; font-weight: 500; }
+        .sidebar-nav a:hover { background: rgba(255,255,255,0.05); color: white; }
+        .sidebar-nav a.active { background: rgba(59, 130, 246, 0.1); color: var(--primary); font-weight: 600; }
+        
+        .main-container { flex: 1; position: relative; display: flex; flex-direction: column; }
+        .topbar { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 2.5rem; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--glass-border); z-index: 10; }
+        .user-greeting { font-size: 1.2rem; font-weight: 600; color: white; }
+        
+        .flashcards-wrapper { padding: 3rem 2.5rem; display: flex; flex-direction: column; align-items: center; flex: 1; }
+        
+        .topic-selector { margin-bottom: 2rem; display: flex; gap: 1rem; align-items: center; background: var(--bg-surface); padding: 1rem 2rem; border-radius: 16px; border: 1px solid var(--glass-border); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .topic-selector select { background: rgba(0,0,0,0.2); color: white; border: 1px solid var(--glass-border); padding: 0.5rem 1rem; border-radius: 8px; font-size: 1rem; outline: none; cursor: pointer; }
+        
+        /* Flashcard 3D Flip */
+        .flashcard-container { perspective: 1000px; width: 100%; max-width: 600px; height: 350px; margin-bottom: 2rem; cursor: pointer; }
+        .flashcard { width: 100%; height: 100%; position: relative; transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1); transform-style: preserve-3d; }
+        .flashcard.is-flipped { transform: rotateY(180deg); }
+        
+        .card-face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 20px; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 2rem; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.3); border: 1px solid var(--glass-border); }
+        
+        /* Front Face (Question) */
+        .card-front { background: linear-gradient(135deg, var(--bg-surface) 0%, rgba(59, 130, 246, 0.05) 100%); color: white; }
+        .card-front .hint { position: absolute; top: 1.5rem; color: var(--primary); font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        .card-front h2 { font-size: 1.5rem; line-height: 1.5; margin: 0; }
+        
+        /* Back Face (Answer) */
+        .card-back { background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, var(--bg-surface) 100%); color: white; transform: rotateY(180deg); border-color: rgba(16, 185, 129, 0.3); }
+        .card-back .hint { position: absolute; top: 1.5rem; color: var(--accent-success); font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        .card-back p { font-size: 1.8rem; font-weight: 700; color: var(--accent-success); margin: 0; }
+        
+        .flip-indicator { position: absolute; bottom: 1.5rem; color: var(--text-muted); font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+        
+        /* Controls */
+        .controls { display: flex; gap: 1rem; align-items: center; }
+        .btn-control { background: var(--bg-surface); color: white; border: 1px solid var(--glass-border); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; cursor: pointer; transition: all 0.3s; }
+        .btn-control:hover:not(:disabled) { background: var(--primary); border-color: var(--primary); transform: translateY(-3px); }
+        .btn-control:disabled { opacity: 0.5; cursor: not-allowed; }
+        
+        .progress-text { font-weight: 600; color: var(--text-muted); width: 100px; text-align: center; }
+        
+        @media (max-width: 768px) {
+            .dashboard-layout { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: static; padding: 1rem; border-right: none; border-bottom: 1px solid var(--glass-border); }
+            .sidebar-nav { display: flex; overflow-x: auto; }
+            .flashcard-container { height: 300px; }
+            .card-front h2 { font-size: 1.2rem; }
+            .card-back p { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <a href="dashboard.html" class="sidebar-logo">
+                <i class="fas fa-graduation-cap" style="color: var(--primary);"></i> 
+                <span>CertiWebs</span>
+            </a>
+            <ul class="sidebar-nav">
+                <li><a href="dashboard.html"><i class="fas fa-th-large"></i> Mi Panel</a></li>
+                <li><a href="studies.html"><i class="fas fa-book"></i> Guías de Estudio</a></li>
+                <li><a href="exams.html"><i class="fas fa-laptop-code"></i> Rendir Examen</a></li>
+                <li><a href="flashcards.html" class="active"><i class="fas fa-clone"></i> Flashcards</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-container">
+            <header class="topbar">
+                <div class="user-greeting">Modo de Estudio <span>Flashcards</span></div>
+            </header>
+
+            <div class="flashcards-wrapper">
+                <div class="topic-selector">
+                    <span style="color: var(--text-muted); font-weight: 600;"><i class="fas fa-layer-group"></i> Tema:</span>
+                    <select id="topic-select">
+                        <option value="html">HTML Básico</option>
+                        <option value="css">CSS Básico</option>
+                        <option value="js">JavaScript Básico</option>
+                        <option value="redes">Redes de Computadoras</option>
+                        <option value="so">Sistemas Operativos</option>
+                    </select>
+                </div>
+
+                <div class="flashcard-container" id="flashcard-container">
+                    <div class="flashcard" id="flashcard">
+                        <div class="card-face card-front">
+                            <div class="hint">Pregunta</div>
+                            <h2 id="card-question">Cargando...</h2>
+                            <div class="flip-indicator"><i class="fas fa-hand-pointer"></i> Haz clic para ver la respuesta</div>
+                        </div>
+                        <div class="card-face card-back">
+                            <div class="hint">Respuesta Correcta</div>
+                            <p id="card-answer">Cargando...</p>
+                            <div class="flip-indicator"><i class="fas fa-undo"></i> Volver a la pregunta</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button class="btn-control" id="btn-prev"><i class="fas fa-chevron-left"></i></button>
+                    <div class="progress-text" id="progress-text">1 / 10</div>
+                    <button class="btn-control" id="btn-next"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Importar main.js para obtener las preguntas de los examenes -->
+    <script src="main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const topicSelect = document.getElementById('topic-select');
+            const flashcardContainer = document.getElementById('flashcard-container');
+            const flashcard = document.getElementById('flashcard');
+            const cardQuestion = document.getElementById('card-question');
+            const cardAnswer = document.getElementById('card-answer');
+            const btnPrev = document.getElementById('btn-prev');
+            const btnNext = document.getElementById('btn-next');
+            const progressText = document.getElementById('progress-text');
+
+            let currentTopic = 'html';
+            let currentIndex = 0;
+            let questionsList = [];
+
+            // Inicializar las flashcards
+            function loadFlashcards(topic) {
+                // examQuestions viene de main.js
+                if (typeof examQuestions !== 'undefined' && examQuestions[topic]) {
+                    questionsList = examQuestions[topic];
+                    currentIndex = 0;
+                    flashcard.classList.remove('is-flipped'); // reset flip state
+                    updateCard();
+                } else {
+                    cardQuestion.textContent = "Error: Preguntas no encontradas.";
+                    cardAnswer.textContent = "";
+                }
+            }
+
+            function updateCard() {
+                if(questionsList.length === 0) return;
+                
+                const q = questionsList[currentIndex];
+                cardQuestion.textContent = q.q;
+                // q.o[q.a] es el string con la respuesta correcta
+                cardAnswer.textContent = q.o[q.a];
+                
+                progressText.textContent = `${currentIndex + 1} / ${questionsList.length}`;
+                
+                btnPrev.disabled = currentIndex === 0;
+                btnNext.disabled = currentIndex === questionsList.length - 1;
+            }
+
+            // Flip animación
+            flashcardContainer.addEventListener('click', () => {
+                flashcard.classList.toggle('is-flipped');
+            });
+
+            // Controles prev/next
+            btnPrev.addEventListener('click', () => {
+                if(currentIndex > 0) {
+                    flashcard.classList.remove('is-flipped');
+                    setTimeout(() => {
+                        currentIndex--;
+                        updateCard();
+                    }, 200); // Dar tiempo a que voltee un poco antes de cambiar texto
+                }
+            });
+
+            btnNext.addEventListener('click', () => {
+                if(currentIndex < questionsList.length - 1) {
+                    flashcard.classList.remove('is-flipped');
+                    setTimeout(() => {
+                        currentIndex++;
+                        updateCard();
+                    }, 200);
+                }
+            });
+
+            // Cambio de tema
+            topicSelect.addEventListener('change', (e) => {
+                currentTopic = e.target.value;
+                loadFlashcards(currentTopic);
+            });
+
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if(e.key === 'ArrowRight') btnNext.click();
+                if(e.key === 'ArrowLeft') btnPrev.click();
+                if(e.key === ' ' || e.key === 'Enter') flashcardContainer.click();
+            });
+
+            // Arrancar
+            loadFlashcards(currentTopic);
+        });
+    </script>
+</body>
+</html>
